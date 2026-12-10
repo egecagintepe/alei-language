@@ -4,10 +4,13 @@ from .morphology import analyze
 from .transparent_semantics import parse
 from .audit import validate
 from .grammar import parse_clause, parse_sentence, parse_alei
+from .corpus_review import corpus_review_report
 
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    review=sub.add_parser('audit-examples',help='Read-only source-backed assistant review of the 101 attested examples')
+    review.add_argument('--number',type=int,help='Select example 1–101')
     for name in ('lookup','analyze','parse-semantic','parse-clause','parse-sentence','parse-ast'):
         q=sub.add_parser(name); q.add_argument('text')
         if name!='parse-semantic':
@@ -17,6 +20,7 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='audit-examples': result=corpus_review_report(number=args.number)
         elif args.command=='parse-semantic': result=parse(args.text)
         elif args.command=='lookup': result=lookup(args.text,version=args.version)
         elif args.command=='analyze': result=analyze(args.text,version=args.version)
