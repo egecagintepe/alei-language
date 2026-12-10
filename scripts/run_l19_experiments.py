@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from alei_language.l19_bench import baseline,costs
-from alei_language.l19_language import robustness
+from alei_language.l19_language import robustness,scope_cost
 from alei_language.l19_data import prepare,retrieval_baseline
 from alei_language.l19_tokenizer import experiment
 
@@ -32,6 +32,7 @@ def run(tokenizers=False):
                 "totals":{lang:metrics["tokens"] for lang,metrics in result["totals"].items()},
                 "alei_ratios":{lang:metrics["tokens"] for lang,metrics in result["alei_ratios"].items()},
                 "reference_prompt_overhead_included":False}
+    out["scope_notation_cost"]=scope_cost(tokenizers=external)
     pilot=experiment(p,external_tokenizers=external)
     out["tokenizer_adaptation"]={k:v for k,v in pilot.items() if k not in {"train_ids","validation_ids"}}
     return out
