@@ -72,8 +72,33 @@ class ModernLanguageTests(unittest.TestCase):
             with self.subTest(t=t),self.assertRaises(ValueError):
                 spoken_math(t)
 
+    def test_human_centered_expression_and_science_corpus(self):
+        from alei_language.l14_expression import report
+        from alei_language.lexicon import ROOT
+        rows=[json.loads(line) for line in (ROOT/"linguistics/corpus/l14-modern-expressions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual(len(rows),18)
+        for row in rows:
+            r=report(row["alei"])
+            self.assertEqual(r["kind"],row["expected_kind"])
+            self.assertFalse(r["truth_verified"])
+            self.assertFalse(r["consent_verified"])
+            self.assertFalse(r["execution_authorized"])
+            self.assertFalse(row["owner_adopted"])
+        r=report("Mei ne aydemen rümalan.")
+        self.assertTrue(r["negated"])
+        self.assertEqual(r["roles"]["ConsentTarget"],"rümal")
+        self.assertIn("aydemen",r["experimental_words"])
+        self.assertEqual(report("Mei deyremi.")["experimental_words"],["deyremi"])
+
+    def test_expression_rejects_invalid_semantic_frames(self):
+        from alei_language.l14_expression import report
+        for text in ("mei du süli.","mei aydemen tüvanan.","mei löşaren feyduran.",
+                     "mei şevrimen sain.","mei ne ne süli.","mei süli. extra"):
+            with self.subTest(text=text),self.assertRaises(ValueError):
+                report(text)
+
     def test_cli(self):
-        for args in (["l14-quantity","hüy teli tüvan"],["l14-math","ena jüm teli"]):
+        for args in (["l14-quantity","hüy teli tüvan"],["l14-math","ena jüm teli"],["l14-expression","Mei yövari."]):
             p=subprocess.run([sys.executable,"-m","alei_language.cli",*args],text=True,capture_output=True)
             self.assertEqual(p.returncode,0,p.stderr)
             self.assertFalse(json.loads(p.stdout)["owner_adopted"])
