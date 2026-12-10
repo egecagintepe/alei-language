@@ -66,7 +66,7 @@ class RenaissanceTests(unittest.TestCase):
                   "veyrim davi: mei avelen.", "liren: sai avelen le?",
                   "tiren: ne avelen!", "liren: tiren: mei avelen.",
                   "şira, mei avelen!", "mei şevrimen tüvanan.",
-                  "mei ne yelen ke şevrimen tüvanan."):
+                  "mei ne yelen ke şevrimen tüvanan.", "şira, şevrimen tüvanan!"):
             with self.subTest(t=t),self.assertRaises(ValueError):
                 report(t)
 
