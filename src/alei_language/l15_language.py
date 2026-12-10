@@ -22,7 +22,7 @@ def _base(text):
     if text in SOCIAL:
         return {"kind":"social","speech_act":SOCIAL[text],"normalized_alei":text}
     polite=text.startswith("şira, ")
-    body=text[7:] if polite else text
+    body=text[len("şira, "):] if polite else text
     if body.endswith("!") or (polite and body.endswith(".")):
         words=body[:-1].split()
         clause=core.decode_clause(" ".join(words),depth=1)
