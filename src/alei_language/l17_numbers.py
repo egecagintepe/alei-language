@@ -27,6 +27,7 @@ def encode(value,kind="number"):
 def decode(text):
     if not isinstance(text,str) or not 1<=len(text)<=2048: raise ValueError("Expected bounded numeral.")
     words=normalize(text).split()
+    if not words: raise ValueError("Missing numeral.")
     if words[0]=="joi":
         digits=words[1:]
         if not 1<=len(digits)<=LIMIT or any(d not in DIGIT_VALUES for d in digits):
