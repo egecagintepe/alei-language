@@ -7,6 +7,7 @@ sys.path.insert(0,str(ROOT/"src"))
 from alei_language.l19_bench import baseline,costs
 from alei_language.l19_language import robustness
 from alei_language.l19_data import prepare,retrieval_baseline
+from alei_language.l19_tokenizer import experiment
 
 def run(tokenizers=False):
     b=baseline();c=costs();n=robustness();p=prepare()
@@ -19,16 +20,20 @@ def run(tokenizers=False):
                  "split_sha256":p["split_sha256"],"training_ready":False},
          "retrieval":retrieval_baseline(p),"external_model_calls":0,"human_participants":0,
          "independent_evaluation":False,"tokenizer_results":{}}
+    external={}
     if tokenizers:
         import tiktoken
         from importlib.metadata import version
         for name in ("cl100k_base","o200k_base"):
             enc=tiktoken.get_encoding(name)
+            external[name]=enc.encode_ordinary
             result=costs(tokenizer=enc.encode_ordinary,tokenizer_name=name)
             out["tokenizer_results"][name]={"package_version":version("tiktoken"),"case_count":result["case_count"],
                 "totals":{lang:metrics["tokens"] for lang,metrics in result["totals"].items()},
                 "alei_ratios":{lang:metrics["tokens"] for lang,metrics in result["alei_ratios"].items()},
                 "reference_prompt_overhead_included":False}
+    pilot=experiment(p,external_tokenizers=external)
+    out["tokenizer_adaptation"]={k:v for k,v in pilot.items() if k not in {"train_ids","validation_ids"}}
     return out
 
 if __name__=="__main__":
