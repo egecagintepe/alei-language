@@ -13,7 +13,7 @@ def main():
         if name!='parse-semantic':
             q.add_argument('--version',choices=('1.0','1.1.0','current'),default='1.0',help='Language version (default: 1.0 for compatibility)')
         if name=='parse-ast':
-            q.add_argument('--mode',choices=('standard','experimental'),default='standard',help='Grammar parsing mode')
+            q.add_argument('--mode',choices=('standard','experimental','l6'),default='standard',help='Grammar parser: standard (default), legacy experimental, or isolated experimental L6; L6 is NOT owner-adopted grammar')
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
