@@ -8,10 +8,15 @@ from .corpus_review import corpus_review_report
 from .learning import make_practice
 from .phonology import phonology_profile
 from .surface_cost import surface_cost_report
+from .numerals import number_report
 
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    numbers=sub.add_parser('number',help='Exact numeral conversion within the supported v1.0 §4.10 subset')
+    numbers.add_argument('text')
+    numbers.add_argument('--direction',choices=('encode','decode'),default='encode')
+    numbers.add_argument('--version',choices=('1.0','1.1.0','current'),default='1.1.0')
     sub.add_parser('surface-cost',help='Descriptive text-size baseline for the open source corpus (not a compression benchmark)')
     review=sub.add_parser('audit-examples',help='Read-only source-backed assistant review of the 101 attested examples')
     review.add_argument('--number',type=int,help='Select example 1–101')
@@ -33,6 +38,7 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='number': result=number_report(args.text,direction=args.direction,version=args.version)
         elif args.command=='surface-cost': result=surface_cost_report()
         elif args.command=='audit-examples': result=corpus_review_report(number=args.number)
         elif args.command=='practice': result=make_practice(count=args.count,seed=args.seed,direction=args.direction,reveal=args.reveal,include_contextual=args.include_contextual)
