@@ -170,12 +170,36 @@ Dilbilimcilerin, yapay dil meraklılarının, yazarların, eğitimcilerin ve yaz
 
 ## 7. Mevcut Durum ve Sürüm Haritası
 
-| Katman | Dal / Durum | Temel Özellikler |
-|---|---|---|
-| **v1.0 (Arşiv)** | `main` | Orijinal standart (SHA-256 `265fcc0...`); 270 kök, 101 örnek cümle. |
-| **Bütünlük Denetimi** | PR #7 (`phase-2/linguistic-integrity`) | 101 cümle denetimi, korumacı ayrıştırıcı, tip denetleyici. |
-| **v1.1.0-RC** | PR #8 (`owner/alei-v1.1-pr`) | Resmî ad **Alei** ([AD-2026-001](governance/decisions/README.md)); tercih edilen yardım kökü **Mirav** ([AD-2026-002](governance/decisions/README.md)); sürümlü katman. |
-| **L5 Aşaması (Aktif)** | Dal: `l5/linguistic-engineering-community` | Tipli AST, valans doğrulama, kör çeviri denetimi, 42 fixture'lık test paketi, edebi külliyat. |
+| Katman | Durum | Kanıt |
+| --- | --- | --- |
+| **Alei v1.0** | Değişmez tarihsel arşiv | 270 kök, 101 kaynak cümle; standart özeti ve manifest. |
+| **v1.1.0-RC** | Sahip kararları AD-2026-001/002 | Resmî ad **Alei**, tercih edilen yardım biçimleri **Mirav/Miraven**; tarihsel adlar korunur. |
+| **L5 dil mühendisliği** | Ana daldaki araştırma altyapısı | Tipli AST, fiil istemi, açık sınırlamalar ve deneysel edebiyat. |
+| **L6 üretken dilbilgisi** | **Deneysel yazılım; kurallar onaylanmış değil** | [PR #10](https://github.com/egecagintepe/alei-language/pull/10), olumsuz regresyon testleri, öğrenici taslağı. |
+| **L7 öğrenme / AI araştırması** | Plan ve kaynak inceleme araçları | [L7 yol haritası](docs/ALEI_LANGUAGE_ENGINEERING_L7.md), kaynak inceleme, gelişim korpusu dışa aktarma. |
+
+### Kaynak temelli dil araçları
+
+```bash
+# Aynı rastgele başlangıçla beş kaynak temelli alıştırma (cevaplar gizli)
+python -m alei_language.cli practice --count 5 --seed 42
+# Cevapları ve kaynak notlarını göster
+python -m alei_language.cli practice --count 5 --seed 42 --reveal
+
+# 101 kaynak örnekten 19. cümlenin satır ve yardımcı inceleme kayıtları
+python -m alei_language.cli audit-examples --number 19
+
+# Korumacı resmî gramer modu
+python -m alei_language.cli parse-ast "Mei da miraven sain." --version 1.1.0
+
+# DENEYSEL L6 modu (bu komut yeni kuralları kabul ettirmez)
+python -m alei_language.cli parse-ast "Eli peli süli Mei nera." --version 1.1.0 --mode l6
+
+# Açık geliştirme verisi: bağımsız kör sınav değildir
+python scripts/export_alei_dataset.py --output /tmp/alei-examples.jsonl
+```
+
+**Sınırlar:** 101 kaynak örnek tarihsel standartta kayıtlıdır; mevcut asistan inceleme notları bağımsız insan doğrulaması değildir. Parser tüm dili çözümleyemez. `vo`, `-il-`, `sam`, `şe-el` ve yeni ilgi tümcesi önerileri, sahibinin açık kabul kararı olmadan **resmî Alei kuralı sayılmaz**.
 
 ---
 

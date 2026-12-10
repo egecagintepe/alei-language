@@ -170,12 +170,36 @@ We welcome contributions from linguists, conlangers, writers, educators, and sof
 
 ## 7. Current Project State & Release Roadmap
 
-| Layer | Branch / Status | Key Features |
-|---|---|---|
-| **v1.0 (Archived)** | `main` | Original foundation (SHA-256 `265fcc0...`); 270 roots, 101 example sentences. |
-| **Integrity Checks** | PR #7 (`phase-2/linguistic-integrity`) | 101-sentence audit, conservative parser, semantic type checking. |
-| **v1.1.0-RC** | PR #8 (`owner/alei-v1.1-pr`) | Official name **Alei** ([AD-2026-001](governance/decisions/README.md)); preferred help root **Mirav** ([AD-2026-002](governance/decisions/README.md)); versioned overlay. |
-| **Phase L5 (Active)** | Branch `l5/linguistic-engineering-community` | Typed AST, valency verification, blind translation audit, 42-case held-out suite, experimental literature corpus. |
+| Layer | Status | Evidence |
+| --- | --- | --- |
+| **Alei v1.0** | Pinned and immutable | 270 roots, 101 source examples; archive hash in standard manifest. |
+| **v1.1.0-RC** | Owner decisions AD-2026-001/002 | Official name **Alei** and preferred help forms **Mirav/Miraven**; historical aliases preserved. |
+| **L5 engineering** | Mainline research infrastructure | Typed AST, valency frames, explicit limits, and experimental literature. |
+| **L6 generative grammar** | **Experimental software; grammar unratified** | [PR #10](https://github.com/egecagintepe/alei-language/pull/10), adversarial regression tests, learner draft. |
+| **L7 learning / AI research** | Planned, with first read-only tooling | [L7 roadmap](docs/ALEI_LANGUAGE_ENGINEERING_L7.md), source review and dev-only corpus export. |
+
+### Evidence-first language tooling
+
+```bash
+# Generate five reproducible exercises, without giving away answers
+python -m alei_language.cli practice --count 5 --seed 42
+# View the same exercise set with the source glosses visible
+python -m alei_language.cli practice --count 5 --seed 42 --reveal
+
+# Inspect pinned sources and assistant-authored review notes for example 19
+python -m alei_language.cli audit-examples --number 19
+
+# Conservative grammar interpretation (default: no experimental constructs)
+python -m alei_language.cli parse-ast "Mei da miraven sain." --version 1.1.0
+
+# Experimental L6 parser; no proposed grammar is owner-adopted by this command
+python -m alei_language.cli parse-ast "Eli peli süli Mei nera." --version 1.1.0 --mode l6
+
+# Deterministic open-development data, NOT an independent blind benchmark
+python scripts/export_alei_dataset.py --output /tmp/alei-examples.jsonl
+```
+
+**Limits:** The 101 source examples are attested within the historical standard, but the existing assistant-authored annotations are not independent human validation. The deterministic recognizer is deliberately incomplete. Experimental L6 proposals (`vo`, `-il-`, `sam`, `şe-el`, novel relative-clause rules) remain noncanonical until the owner records a decision.
 
 ---
 

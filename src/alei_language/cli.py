@@ -4,19 +4,31 @@ from .morphology import analyze
 from .transparent_semantics import parse
 from .audit import validate
 from .grammar import parse_clause, parse_sentence, parse_alei
+from .corpus_review import corpus_review_report
+from .learning import make_practice
 
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    review=sub.add_parser('audit-examples',help='Read-only source-backed assistant review of the 101 attested examples')
+    review.add_argument('--number',type=int,help='Select example 1–101')
+    practice=sub.add_parser('practice',help='Source-backed Alei self-study exercises (not certification)')
+    practice.add_argument('--count',type=int,default=5)
+    practice.add_argument('--seed',type=int,default=0)
+    practice.add_argument('--direction',choices=('alei-to-tr','tr-to-alei'),default='alei-to-tr')
+    practice.add_argument('--reveal',action='store_true',help='Include source answers and review notes')
+    practice.add_argument('--include-contextual',action='store_true')
     for name in ('lookup','analyze','parse-semantic','parse-clause','parse-sentence','parse-ast'):
         q=sub.add_parser(name); q.add_argument('text')
         if name!='parse-semantic':
             q.add_argument('--version',choices=('1.0','1.1.0','current'),default='1.0',help='Language version (default: 1.0 for compatibility)')
         if name=='parse-ast':
-            q.add_argument('--mode',choices=('standard','experimental'),default='standard',help='Grammar parsing mode')
+            q.add_argument('--mode',choices=('standard','experimental','l6'),default='standard',help='Grammar parser: standard (default), legacy experimental, or isolated experimental L6; L6 is NOT owner-adopted grammar')
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='audit-examples': result=corpus_review_report(number=args.number)
+        elif args.command=='practice': result=make_practice(count=args.count,seed=args.seed,direction=args.direction,reveal=args.reveal,include_contextual=args.include_contextual)
         elif args.command=='parse-semantic': result=parse(args.text)
         elif args.command=='lookup': result=lookup(args.text,version=args.version)
         elif args.command=='analyze': result=analyze(args.text,version=args.version)
