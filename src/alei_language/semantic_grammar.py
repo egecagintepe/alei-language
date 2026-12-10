@@ -581,8 +581,10 @@ def _resolve_arguments_and_valency(tokens: List[str], ast: SentenceAST, version:
             ast.diagnostics.append(f"Passive voice detected via regular infix '-il-': '{tok}' -> lemma '{verb_lemma}'.")
             break
 
-        # Suffix -en canonical verb
-        if t_low.endswith('en') and t_low not in CANONICAL_POSTPOSITIONS and t_low not in particles_to_skip:
+        # Do not mistake attested nominal roots such as Oren/Firen for
+        # verbs solely because their spelling ends in -en. Require a
+        # registered predicate frame before committing to a verb parse.
+        if t_low.endswith('en') and t_low not in particles_to_skip and get_valency_frame(t_low):
             verb_lemma = t_low
             target_verb_token = tok
 
