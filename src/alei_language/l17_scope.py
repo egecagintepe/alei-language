@@ -52,7 +52,7 @@ def comparative(tokens,depth):
     if tokens.count("peli")!=1 or tokens[-1]!="nera":
         raise ValueError("Expected explicit comparison with nera.")
     i=tokens.index("peli")
-    if i<1 or len(tokens)<i+4 or tokens[i+1] not in base.QUALITIES:
+    if i<1 or len(tokens)<i+4 or not isinstance(tokens[i+1],str) or tokens[i+1] not in base.QUALITIES:
         raise ValueError("Comparison needs a subject, quality and comparator.")
     subject, (neg,tense,aspect)=base.peel(tokens[:i])
     if aspect!="unmarked": raise ValueError("Comparison is a state, not a progressive event.")
