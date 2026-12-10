@@ -1,0 +1,25 @@
+name: L19 measurement
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/alei_language/l19_*.py'
+      - 'research/bench/l19-open-cases.jsonl'
+      - 'scripts/run_l19_experiments.py'
+      - '.github/workflows/l19-measurement.yml'
+permissions:
+  contents: read
+jobs:
+  measurement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e . tiktoken==0.9.0
+      - run: python scripts/run_l19_experiments.py --tokenizers --output /tmp/l19-measured.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l19-measured-development
+          path: /tmp/l19-measured.json

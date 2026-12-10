@@ -34,11 +34,14 @@ Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXIC
 
 **L18 progress — Operation Living Language:** [120 everyday candidates and living grammar](linguistics/grammar/L18_LIVING_LANGUAGE.md), 512 total roots across official and proposed inventories, 884 dictionary rows, 274 authored records plus 360 controlled variants, 1047 combined development records, [36-lesson Academy](docs/learners/L18_LIVING_LANGUAGE_GUIDE.md) and [offline web reader](docs/site/living.html). [120 new root proposals](governance/proposals/l18-vocabulary-addendum.jsonl) remain unratified. Independent learner/listening trials are not yet run.
 
+**L19 progress — Operation Intelligence:** [measured research report](research/L19_INTELLIGENCE_REPORT.md), 62 typed cases, 386/386 fields recognized by deterministic profile, 148 controlled perturbations, real cl100k/o200k cost measurements, equal-budget byte-BPE pilot, provenance-aware splits and quarantines, [external experiment protocol](research/L19_EXTERNAL_PROTOCOL.md). No independent model or human results, no specialist model training, no canonical adoption.
+
 ## Consolidated operations ahead
 
 1. **Operation Standardization (development delivered):** L17 prototypes and v1.2 draft prepared. Remaining independent sound/meaning adjudication, finer spatial/temporal syntax, full embedding and explicit adoption gates are carried into the next operation; no release without owner decisions.
 2. **Operation Living Language (development delivered):** daily-life coverage, literature, Academy, trilingual dictionary, offline reader and provenance-separated corpus delivered. Actual independent human comprehension/listening pilot remains pending.
-3. **Operation Intelligence:** independent cross-model communication and meaning-matched baselines, private evaluation preparation, efficiency and uncertainty measurement, then specialist-model training only if data and validation gates are met.
+3. **Operation Intelligence (development and measured pilot delivered):** reproducible deterministic and tokenizer measurements, comparable model packets, private custodian support and data-quality gates. External model/human experiments and independent validation remain pending.
+4. **Operation Validation:** independent adjudication of the candidate lexicon and corpus, fresh private scenarios, actual external model transmissions and human study; prepare a bounded owner-reviewed v1.2 adoption set. Train a specialist only after the documented quality and rights gates pass.
 
 ## Verified baseline
 
@@ -49,7 +52,7 @@ Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXIC
 | Concept inventory | 100 prioritized concepts: 61 officially represented, 21 proposed compounds, 10 proposed roots, **8 unresolved gaps** | Review proposals, collisions, intended meanings and usage before adoption |
 | Grammar gap register | 18 candidate gaps: **4 critical**, 9 high, 5 medium | Triage each against the actual standard; the register includes outdated or conflicting proposals |
 | Working code | Bounded standard parser, experimental opt-in L6 parser, read-only 101-example audit, reproducible open-development dataset export, learner practice, word-level phonology profile | Better diagnostics, evidence provenance, human validation, independent evaluation |
-| Automation | 257 deterministic tests passed in last verified L17 `main` CI | CI is software evidence, not proof of spoken Alei |
+| Automation | 267 deterministic tests passed in last verified L18 `main` CI | CI is software evidence, not proof of spoken Alei |
 | Specialist model | Research architecture for a future small (e.g. 4B) model | No trained Alei-specialist model, no justified training dataset or published model benchmark |
 
 Evidence: [v1.1 owner decisions](governance/decisions/README.md), [concept inventory](linguistics/lexicon/concept-priority.jsonl), [grammar gaps](linguistics/grammar/grammar-gap-register.jsonl), [L7 engineering plan](docs/ALEI_LANGUAGE_ENGINEERING_L7.md), [research roadmap](research/roadmap.md), [101-example source](data/example-sentences.jsonl). Counts here refer to records in those files, not to independently validated human vocabulary coverage.

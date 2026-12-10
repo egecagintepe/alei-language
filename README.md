@@ -14,6 +14,18 @@ The language combines a productive, easy-to-learn grammatical root core with an 
 
 [Türkçe Tanıtım (README.tr.md)](README.tr.md) · [Start Here Guide](docs/start-here.md) · [Grammar Reference](docs/grammar.md) · [Standard Specification](standard/README.md) · [Interactive Docs Site Preview](docs/site/index.html)
 
+### Research results — Operation Intelligence (L19)
+
+[Measured pilot report](research/L19_INTELLIGENCE_REPORT.md) · [Raw measured results](research/results/l19-measured-development.json) · [External evaluation protocol](research/L19_EXTERNAL_PROTOCOL.md)
+
+The deterministic parser recognized 62/62 public schema-guided cases and 386/386 fields. On 42 intended paired messages, Alei uses more tokens than Turkish and English with the measured cl100k_base and o200k_base encodings. A small equal-budget Alei-specific byte-BPE pilot reduced token counts on 47 public validation records, but is not a model or independent language evaluation. External model/human studies and specialist training have not run.
+
+```bash
+python scripts/run_l19_experiments.py
+python -m alei_language.cli l19-reference
+python -m alei_language.cli l19-baseline
+```
+
 ### Current research — Operation Living Language (L18)
 
 The [L18 research profile](linguistics/grammar/L18_LIVING_LANGUAGE.md) adds 120 everyday root proposals, bringing the combined inventory to 512 roots (270 official working roots and 242 experimental candidates), a searchable 884-row Alei–Turkish–English dictionary, 36 lessons and 1,047 public development records. The new 634 records comprise 274 AI-authored contexts/text lines and 360 controlled exercises. See the [offline reader](docs/site/living.html) and [learner guide](docs/learners/L18_LIVING_LANGUAGE_GUIDE.md). Clone the repository and open `docs/site/living.html` locally; no service is required.

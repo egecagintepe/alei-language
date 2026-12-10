@@ -38,6 +38,7 @@ from .l17_review import report as l17_review
 from .l17_data import check as l17_corpus, dataset as l17_dataset
 from .l18_lexicon import message as l18_message, audit as l18_lexicon, search as l18_dictionary, pronunciation as l18_pronunciation
 from .l18_data import check as l18_corpus, dataset as l18_dataset
+from . import l19_bench, l19_transmission, l19_data, l19_language
 from .l18_academy import curriculum as l18_academy, lesson as l18_lesson, quiz as l18_quiz, check as l18_check
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
@@ -46,6 +47,38 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    sub.add_parser('l19-baseline',help='Measured deterministic typed-field benchmark')
+    sub.add_parser('l19-reference',help='Pinned language reference without benchmark gold')
+    cmp19=sub.add_parser('l19-compare',help='Score three languages on identical paired cohort')
+    cmp19.add_argument('responses')
+    cmp19.add_argument('--custodian-cases')
+    sub.add_parser('l19-cost',help='Paired descriptive surface cost')
+    sub.add_parser('l19-robustness',help='Controlled perturbation experiment')
+    sub.add_parser('l19-data',help='Quarantined and group-disjoint development splits')
+    sub.add_parser('l19-scope-cost',help='Compare full-AST-equivalent scope notations')
+    overlap19=sub.add_parser('l19-custodian-overlap',help='Check private cases against public surfaces')
+    overlap19.add_argument('file')
+    sub.add_parser('l19-retrieval-baseline',help='Exact retrieval on public development validation')
+    ret19=sub.add_parser('l19-retrieve',help='Exact reference retrieval, not general translation')
+    ret19.add_argument('text')
+    ret19.add_argument('--source',choices=('alei','tr','en'),default='tr')
+    ret19.add_argument('--target',choices=('alei','tr','en'),default='alei')
+    gen19=sub.add_parser('l19-construct',help='Generate Alei from explicit bounded clause contract')
+    gen19.add_argument('file')
+    for name in ('l19-packet','l19-score','l19-encoder','l19-decoder','l19-transmission-score'):
+        command=sub.add_parser(name)
+        command.add_argument('--custodian-cases',help='External case JSONL kept outside public repository')
+        if name in ('l19-packet','l19-score'):
+            command.add_argument('--language',choices=('alei','tr','en'),default='alei')
+            command.add_argument('--paired',action='store_true')
+        if name in ('l19-encoder','l19-decoder','l19-transmission-score'):
+            command.add_argument('--source',choices=('alei','tr','en'),default='tr')
+            command.add_argument('--target',choices=('alei','tr','en'),default='alei')
+        if name=='l19-score': command.add_argument('responses')
+        if name in ('l19-decoder','l19-transmission-score'): command.add_argument('encoder')
+        if name=='l19-transmission-score':
+            command.add_argument('decoder')
+            command.add_argument('--adjudicated')
     l18=sub.add_parser('l18-message',help='Living Language extended grammar')
     l18.add_argument('text')
     sub.add_parser('l18-lexicon',help='Audit everyday vocabulary proposals')
@@ -175,6 +208,27 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l19-baseline': result=l19_bench.baseline()
+        elif args.command=='l19-reference': result=l19_bench.reference_packet()
+        elif args.command=='l19-compare': result=l19_bench.compare_channels(l19_bench.cases(args.custodian_cases,external=True) if args.custodian_cases else l19_bench.cases(),json.loads(Path(args.responses).read_text(encoding='utf-8')))
+        elif args.command=='l19-cost': result=l19_bench.costs()
+        elif args.command=='l19-robustness': result=l19_language.robustness()
+        elif args.command=='l19-data': result=l19_data.prepare()
+        elif args.command=='l19-scope-cost': result=l19_language.scope_cost()
+        elif args.command=='l19-custodian-overlap': result=l19_data.custodian_overlap(l19_bench.cases(args.file,external=True))
+        elif args.command=='l19-retrieval-baseline': result=l19_data.retrieval_baseline()
+        elif args.command=='l19-retrieve': result=l19_data.retrieve(args.text,args.source,args.target)
+        elif args.command=='l19-construct': result=l19_language.construct(json.loads(Path(args.file).read_text(encoding='utf-8')))
+        elif args.command in ('l19-packet','l19-score','l19-encoder','l19-decoder','l19-transmission-score'):
+            rows=l19_bench.cases(args.custodian_cases,external=True) if args.custodian_cases else l19_bench.cases()
+            load=lambda path:json.loads(Path(path).read_text(encoding='utf-8'))
+            if args.command=='l19-packet': result=l19_bench.packet(rows,args.language,args.paired)
+            elif args.command=='l19-score':
+                selected=rows if args.language=='alei' and not args.paired else [r for r in rows if r.get('paired_cost_eligible')]
+                result=l19_bench.score(selected,load(args.responses))
+            elif args.command=='l19-encoder': result=l19_transmission.encoder_packet(rows,args.source,args.target)
+            elif args.command=='l19-decoder': result=l19_transmission.decoder_packet(rows,load(args.encoder),args.source,args.target)
+            else: result=l19_transmission.transmission_score(rows,load(args.encoder),load(args.decoder),load(args.adjudicated) if args.adjudicated else None,args.source,args.target)
         elif args.command=='l18-message': result=l18_message(args.text)
         elif args.command=='l18-lexicon': result=l18_lexicon()
         elif args.command=='l18-dictionary': result=l18_dictionary(args.query,args.language,not args.official_only,args.limit)

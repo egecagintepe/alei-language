@@ -14,6 +14,18 @@ Dil, kolay öğrenilebilir 270 köklü üretken bir gramer omurgasını; kavraml
 
 [English README](README.md) · [Başlangıç Rehberi](docs/start-here.md) · [Gramer Kılavuzu](docs/grammar.md) · [Standart Belgesi](standard/README.md) · [Etkileşimli Dokümantasyon Önizlemesi](docs/site/index.html)
 
+### Araştırma sonuçları — Operation Intelligence (L19)
+
+[Ölçüm raporu](research/L19_INTELLIGENCE_REPORT.md) · [Gerçek ölçüm çıktısı](research/results/l19-measured-development.json) · [Harici değerlendirme protokolü](research/L19_EXTERNAL_PROTOCOL.md)
+
+Deterministik motor, açık geliştirme vakalarında 62/62 cümle/payload vakasını ve 386/386 istenen alanı doğru çözdü. 42 eşleştirilmiş olması amaçlanan mesajda Alei, cl100k_base ve o200k_base ile Türkçe ve İngilizceden daha fazla token kullandı. Küçük eşit bütçeli dile özel byte-BPE deneyinde Alei'nin 47 geliştirme doğrulama kaydındaki token sayısı azaldı; bu model eğitimi veya bağımsız dil doğrulaması değildir. Harici model/insan deneyleri ve uzman model eğitimi yapılmadı.
+
+```bash
+python scripts/run_l19_experiments.py
+python -m alei_language.cli l19-reference
+python -m alei_language.cli l19-baseline
+```
+
 ### Güncel araştırma — Operation Living Language (L18)
 
 [Deneysel L18 profili](linguistics/grammar/L18_LIVING_LANGUAGE.md) 120 gündelik kök adayıyla birleşik envanteri 512 köke (270 resmî çalışma kökü ve 242 deneysel aday) çıkarır. Alei–Türkçe–İngilizce 884 sözlük satırı, 36 ders ve 1.047 açık geliştirme kaydı içerir. 634 yeni kaydın 274'ü AI tarafından yazılmış bağlam/metin satırı, 360'ı kontrollü alıştırmadır. [Çevrimdışı okuyucu](docs/site/living.html) ve [öğrenci rehberi](docs/learners/L18_LIVING_LANGUAGE_GUIDE.md) kullanılabilir. Repoyu yerel kopyaya alıp `docs/site/living.html` dosyasını açabilirsiniz; sunucu gerekmez.

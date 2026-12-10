@@ -1,0 +1,386 @@
+{
+  "measurement_run": {
+    "id": 48571225776,
+    "commit": "1699e9213293e9bd89d3279e403ce9b19c19ef12",
+    "url": "https://github.com/egecagintepe/alei-language/actions/runs/48571225776"
+  },
+  "data": {
+    "components": 433,
+    "count": 1047,
+    "counts": {
+      "benchmark_overlap_quarantine": 77,
+      "controlled_practice_only": 348,
+      "development_train": 426,
+      "development_validation": 97,
+      "historical_review_required": 99
+    },
+    "split_sha256": "3c5af9a14a2d3e1ff37bcc47bafdc0b1bf8941a191e31a63afec1ef94df30127",
+    "training_ready": false
+  },
+  "external_model_calls": 0,
+  "human_participants": 0,
+  "independent_evaluation": false,
+  "paired_cost": {
+    "alei_ratios": {
+      "en": {
+        "unicode_code_points": 1.008507347254447,
+        "utf8_bytes": 1.0415065334358187,
+        "whitespace_units": 1.0039525691699605
+      },
+      "tr": {
+        "unicode_code_points": 1.1398601398601398,
+        "utf8_bytes": 1.0552959501557633,
+        "whitespace_units": 1.6075949367088607
+      },
+      "typed_json": {
+        "unicode_code_points": 0.19179291072216503,
+        "utf8_bytes": 0.1983313817330211,
+        "whitespace_units": 5.521739130434782
+      }
+    },
+    "case_count": 42,
+    "limitations": [
+      "Intended meaning pairs are AI-authored and not independently reviewed.",
+      "JSON contains only selected benchmark fields; not a full equivalent semantic message.",
+      "Whitespace units are not tokenizer tokens. Reference prompt overhead is not included."
+    ],
+    "method": "descriptive_paired_surface_cost",
+    "semantic_equivalence_verified": false,
+    "tokenizer": null,
+    "totals": {
+      "alei": {
+        "unicode_code_points": 1304,
+        "utf8_bytes": 1355,
+        "whitespace_units": 254
+      },
+      "en": {
+        "unicode_code_points": 1293,
+        "utf8_bytes": 1301,
+        "whitespace_units": 253
+      },
+      "tr": {
+        "unicode_code_points": 1144,
+        "utf8_bytes": 1284,
+        "whitespace_units": 158
+      },
+      "typed_json": {
+        "unicode_code_points": 6799,
+        "utf8_bytes": 6832,
+        "whitespace_units": 46
+      }
+    },
+    "typed_json_comparable": false
+  },
+  "parser": {
+    "case_digest": "b8901b746390252b5c97b2cb34dda37f17116a7bc24981f3b8a9fa8632bf6c16",
+    "categories": {
+      "agent": {
+        "cases": 10,
+        "correct": 91,
+        "exact": 10,
+        "exact_rate": 1,
+        "extra": 0,
+        "false_specificity": 0,
+        "field_precision": 1,
+        "field_recall": 1,
+        "fields": 91,
+        "missing": 0,
+        "submitted": 10,
+        "submitted_fields": 91,
+        "unknown_preservation": 1,
+        "unknown_preserved": 5,
+        "unknown_targets": 5,
+        "wrong": 0
+      },
+      "everyday": {
+        "cases": 10,
+        "correct": 89,
+        "exact": 10,
+        "exact_rate": 1,
+        "extra": 0,
+        "false_specificity": 0,
+        "field_precision": 1,
+        "field_recall": 1,
+        "fields": 89,
+        "missing": 0,
+        "submitted": 10,
+        "submitted_fields": 89,
+        "unknown_preservation": 1,
+        "unknown_preserved": 2,
+        "unknown_targets": 2,
+        "wrong": 0
+      },
+      "exact_payload": {
+        "cases": 8,
+        "correct": 32,
+        "exact": 8,
+        "exact_rate": 1,
+        "extra": 0,
+        "false_specificity": 0,
+        "field_precision": 1,
+        "field_recall": 1,
+        "fields": 32,
+        "missing": 0,
+        "submitted": 8,
+        "submitted_fields": 32,
+        "unknown_preservation": null,
+        "unknown_preserved": 0,
+        "unknown_targets": 0,
+        "wrong": 0
+      },
+      "rejection": {
+        "cases": 10,
+        "correct": 10,
+        "exact": 10,
+        "exact_rate": 1,
+        "extra": 0,
+        "false_specificity": 0,
+        "field_precision": 1,
+        "field_recall": 1,
+        "fields": 10,
+        "missing": 0,
+        "submitted": 10,
+        "submitted_fields": 10,
+        "unknown_preservation": null,
+        "unknown_preserved": 0,
+        "unknown_targets": 0,
+        "wrong": 0
+      },
+      "scope": {
+        "cases": 18,
+        "correct": 122,
+        "exact": 18,
+        "exact_rate": 1,
+        "extra": 0,
+        "false_specificity": 0,
+        "field_precision": 1,
+        "field_recall": 1,
+        "fields": 122,
+        "missing": 0,
+        "submitted": 18,
+        "submitted_fields": 122,
+        "unknown_preservation": 1,
+        "unknown_preserved": 2,
+        "unknown_targets": 2,
+        "wrong": 0
+      },
+      "transparent": {
+        "cases": 6,
+        "correct": 42,
+        "exact": 6,
+        "exact_rate": 1,
+        "extra": 0,
+        "false_specificity": 0,
+        "field_precision": 1,
+        "field_recall": 1,
+        "fields": 42,
+        "missing": 0,
+        "submitted": 6,
+        "submitted_fields": 42,
+        "unknown_preservation": 1,
+        "unknown_preserved": 6,
+        "unknown_targets": 6,
+        "wrong": 0
+      }
+    },
+    "failures": [],
+    "totals": {
+      "cases": 62,
+      "correct": 386,
+      "exact": 62,
+      "exact_rate": 1,
+      "extra": 0,
+      "false_specificity": 0,
+      "field_precision": 1,
+      "field_recall": 1,
+      "fields": 386,
+      "missing": 0,
+      "submitted": 62,
+      "submitted_fields": 386,
+      "unknown_preservation": 1,
+      "unknown_preserved": 15,
+      "unknown_targets": 15,
+      "wrong": 0
+    }
+  },
+  "retrieval": {
+    "counts": {
+      "cases": 97,
+      "exact_reference_matches": 0,
+      "unsupported": 97
+    },
+    "independent_evaluation": false,
+    "method": "exact_reference_retrieval_on_public_group_disjoint_validation"
+  },
+  "robustness": {
+    "independent_evaluation": false,
+    "limitations": [
+      "Same projected fields are not full semantic equivalence.",
+      "Missing punctuation and unknown tokens are rejection tests, not a correction benchmark."
+    ],
+    "method": "controlled_perturbations_of_public_messages",
+    "results": {
+      "alei_uppercase": {
+        "cases": 37,
+        "expectation": "same",
+        "expected_behavior": 37,
+        "failures": []
+      },
+      "extra_whitespace": {
+        "cases": 37,
+        "expectation": "same",
+        "expected_behavior": 37,
+        "failures": []
+      },
+      "missing_sentence_ending": {
+        "cases": 37,
+        "expectation": "reject",
+        "expected_behavior": 37,
+        "failures": []
+      },
+      "unknown_token_appended": {
+        "cases": 37,
+        "expectation": "reject",
+        "expected_behavior": 37,
+        "failures": []
+      }
+    },
+    "semantic_robustness_verified": false
+  },
+  "schema": "alei-l19-measured-development-1",
+  "scope_notation_cost": {
+    "case_ids": [
+      "I19-009",
+      "I19-012",
+      "I19-021",
+      "I19-022",
+      "I19-023",
+      "I19-024",
+      "I19-025",
+      "I19-026",
+      "I19-027",
+      "I19-028",
+      "I19-029",
+      "I19-030",
+      "I19-031",
+      "I19-032",
+      "I19-033",
+      "I19-034"
+    ],
+    "count": 16,
+    "full_ast_roundtrip_verified": true,
+    "independent_semantic_validation": false,
+    "method": "paired_notation_same_ast",
+    "speech_duration_measured": false,
+    "totals": {
+      "audible_marker_text": {
+        "cl100k_base_tokens": 323,
+        "o200k_base_tokens": 235,
+        "unicode_code_points": 696,
+        "utf8_bytes": 721,
+        "whitespace_units": 152
+      },
+      "written": {
+        "cl100k_base_tokens": 256,
+        "o200k_base_tokens": 220,
+        "unicode_code_points": 592,
+        "utf8_bytes": 617,
+        "whitespace_units": 152
+      }
+    }
+  },
+  "tokenizer_adaptation": {
+    "aligned_train_records_per_language": 193,
+    "aligned_validation_records_per_language": 47,
+    "existing_tokenizers": {
+      "cl100k_base": {
+        "alei": 428,
+        "en": 255,
+        "tr": 404
+      },
+      "o200k_base": {
+        "alei": 394,
+        "en": 255,
+        "tr": 335
+      }
+    },
+    "independent_evaluation": false,
+    "limitations": [
+      "Small public corpus and vocabulary budget; not representative of large multilingual pretrained tokenizers.",
+      "Shared tokenizer sees three times as many aligned language strings; its vocabulary budget is shared.",
+      "Tokenization is lossless byte encoding, not language comprehension."
+    ],
+    "method": "small_byte_bpe_public_development_pilot",
+    "neural_model_trained": false,
+    "semantic_equivalence_verified": false,
+    "separate": {
+      "alei": {
+        "actual_vocab_size": 512,
+        "lossless_roundtrip": true,
+        "tokens": 271
+      },
+      "en": {
+        "actual_vocab_size": 512,
+        "lossless_roundtrip": true,
+        "tokens": 373
+      },
+      "tr": {
+        "actual_vocab_size": 512,
+        "lossless_roundtrip": true,
+        "tokens": 385
+      }
+    },
+    "shared": {
+      "alei": {
+        "actual_vocab_size": 512,
+        "lossless_roundtrip": true,
+        "tokens": 332
+      },
+      "en": {
+        "actual_vocab_size": 512,
+        "lossless_roundtrip": true,
+        "tokens": 452
+      },
+      "tr": {
+        "actual_vocab_size": 512,
+        "lossless_roundtrip": true,
+        "tokens": 431
+      }
+    },
+    "vocabulary_budget": 512
+  },
+  "tokenizer_results": {
+    "cl100k_base": {
+      "alei_ratios": {
+        "en": 1.8466453674121406,
+        "tr": 1.1223300970873786,
+        "typed_json": 0.31863285556780596
+      },
+      "case_count": 42,
+      "package_version": "0.9.0",
+      "reference_prompt_overhead_included": false,
+      "totals": {
+        "alei": 578,
+        "en": 313,
+        "tr": 515,
+        "typed_json": 1814
+      }
+    },
+    "o200k_base": {
+      "alei_ratios": {
+        "en": 1.5663430420711975,
+        "tr": 1.198019801980198,
+        "typed_json": 0.2720629567172569
+      },
+      "case_count": 42,
+      "package_version": "0.9.0",
+      "reference_prompt_overhead_included": false,
+      "totals": {
+        "alei": 484,
+        "en": 309,
+        "tr": 404,
+        "typed_json": 1779
+      }
+    }
+  }
+}
