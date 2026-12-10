@@ -54,8 +54,12 @@ def _ratio(n,d):
     return n/d if d else None
 
 
-def score(responses, path=CASE_PATH):
+def score(responses, path=CASE_PATH, case_ids=None):
     cases = load_cases(path)
+    if case_ids is not None:
+        if not isinstance(case_ids, (tuple,list)) or not case_ids or len(set(case_ids)) != len(case_ids) or not set(case_ids) <= {r['id'] for r in cases}:
+            raise ValueError('Invalid evaluation cohort.')
+        cases = [r for r in cases if r['id'] in case_ids]
     if not isinstance(responses,list):
         raise ValueError("Expected a list of response records.")
     ids = {r["id"] for r in cases}
@@ -121,6 +125,7 @@ def score(responses, path=CASE_PATH):
     n=len(calibration)
     return {"benchmark":"alei-l11-open-dev-1","partition":"open_development",
             "independent_evaluation":False,"semantic_reference_author":"project_ai",
+            "cohort_case_ids":[r["id"] for r in cases],
             "source_sha256":hashlib.sha256(Path(path).read_bytes()).hexdigest(),
             "totals":metrics(totals),"categories":{k:metrics(v) for k,v in sorted(groups.items())},
             "calibration":{"submitted_confidences":n,
@@ -133,5 +138,5 @@ def score(responses, path=CASE_PATH):
                            "Calibration is conditional on submitted confidences."]}
 
 
-def score_file(path):
-    return score(json.loads(Path(path).read_text(encoding="utf-8")))
+def score_file(path, case_ids=None):
+    return score(json.loads(Path(path).read_text(encoding="utf-8")), case_ids=case_ids)
