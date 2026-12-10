@@ -45,6 +45,31 @@ class L8ReconciliationTests(unittest.TestCase):
         self.assertEqual({a.role: a.value for a in ast.predicate.arguments},
                          {"Experiencer": "mei", "Goal": "nemi"})
 
+    def test_need_is_not_knowledge(self):
+        from alei_language.valency import get_valency_frame
+        frame = get_valency_frame("ünaren")
+        self.assertEqual(frame["gloss_tr"], "ihtiyaç duymak")
+        for mode in ("standard", "l6"):
+            with self.subTest(mode=mode):
+                ast = parse_alei("Mei ünaren nemin.", version="1.1.0", mode=mode)
+                self.assertTrue(ast.predicate.valency_satisfied)
+                self.assertIn("Goal", {a.role for a in ast.predicate.arguments})
+
+    def test_development_scenarios_preserve_uncertainty_and_provenance(self):
+        path = ROOT / "linguistics/corpus/l8-human-agent-scenarios.jsonl"
+        scenarios = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual(len(scenarios), 16)
+        self.assertEqual(len({x["id"] for x in scenarios}), 16)
+        self.assertEqual({x["domain"] for x in scenarios}, {"human", "agent"})
+        self.assertTrue(all(x["partition"] == "open_development" and not x["independent_review"] and not x["owner_adoption"] for x in scenarios))
+        for item in scenarios:
+            self.assertTrue(all(1 <= n <= 101 for n in item["source_example_numbers"]))
+            if item["status"].startswith("unresolved"):
+                self.assertIsNone(item["alei"])
+                self.assertTrue(item["gap"])
+            else:
+                self.assertIsInstance(item["alei"], str)
+
     def test_imperative_does_not_invent_patient(self):
         ast = parse_alei("Sileven!", version="1.1.0")
         self.assertEqual(ast.speech_act, "imperative")
