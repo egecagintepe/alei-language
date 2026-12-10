@@ -3,7 +3,7 @@ from alei_language.l18_lexicon import candidates,audit,search,pronunciation,mess
 from alei_language.l18_data import check,dataset,text_rows,lexical_rows,practice_rows
 from alei_language.l18_academy import curriculum,lesson,quiz,check as grade
 from alei_language.l17_scope import report as older
-from alei_language.lexicon import lookup
+from alei_language.lexicon import lookup,ROOT
 from alei_language.l9_lexicon import proposed_forms
 
 class LivingLanguageTests(unittest.TestCase):
@@ -16,6 +16,7 @@ class LivingLanguageTests(unittest.TestCase):
         self.assertTrue(all(n==8 for n in a["domains"].values()))
         self.assertEqual(a["issues"],[],a["issues"])
         self.assertEqual(a["new_action_frames"],8)
+        self.assertEqual(a["dictionary_entries"],884)
         self.assertFalse(a["owner_adopted"])
         for r in candidates():
             self.assertFalse(lookup(r["form"],"1.1.0"))
@@ -77,6 +78,14 @@ class LivingLanguageTests(unittest.TestCase):
         self.assertEqual(quiz("vocab-family",seed=11),quiz("vocab-family",seed=11))
         self.assertFalse(quiz("vocab-family",seed=11)["answer_key_included"])
         with self.assertRaises(ValueError):lesson("source-greetings","en-to-alei")
+    def test_offline_site_snapshot(self):
+        x=subprocess.run([sys.executable,str(ROOT/"scripts/build_living_site.py"),"--check"],
+                         capture_output=True,text=True)
+        self.assertEqual(x.returncode,0,x.stdout+x.stderr)
+        page=(ROOT/"docs/site/living.html").read_text(encoding="utf-8")
+        self.assertIn('src="living-data.js"',page)
+        self.assertNotIn("https://",page)
+
     def test_cli(self):
         for args in (["l18-message","Mei da liren mayenan."],["l18-dictionary","mother","--language","en"],
                      ["l18-academy"],["l18-lesson","text-story"],["l18-quiz","vocab-family","--seed","3"]):
