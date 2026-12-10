@@ -1,0 +1,64 @@
+{"concept":"culture.film","gloss_tr":"sinema filmi","definition_tr":"Hareketli görüntülerden oluşan tamamlanmış anlatı veya sanatsal eser; tek görüntü değildir.","status":"candidate","form":"Aşuren"}
+{"concept":"culture.photograph","gloss_tr":"fotoğraf","definition_tr":"Işığın kaydıyla elde edilen durağan görüntü; her görsel temsil değildir.","status":"candidate","form":"Löbira"}
+{"concept":"culture.painting","gloss_tr":"resim eseri","definition_tr":"Boyayla oluşturulmuş görsel eser; fotoğraf veya her çizim değildir.","status":"candidate","form":"Fayora"}
+{"concept":"culture.dance","gloss_tr":"dans","definition_tr":"Ritmik veya ifade amaçlı bedensel hareket; sıradan yürüme değildir.","status":"candidate","form":"Vayelu"}
+{"concept":"culture.theatre","gloss_tr":"tiyatro","definition_tr":"Canlı icra yoluyla sahnelenen dramatik sanat.","status":"candidate","form":"Böyanel"}
+{"concept":"culture.metaphor","gloss_tr":"metafor","definition_tr":"Bir kavramı başka bir kavram üzerinden anlatma; gerçek özdeşlik iddiası değildir.","status":"candidate","form":"Römina"}
+{"concept":"culture.aesthetic","gloss_tr":"estetik deneyim","definition_tr":"Biçim ve duyusal düzenin algılanması; yalnız güzellik yargısı değildir.","status":"candidate","form":"Yöfani"}
+{"concept":"culture.tradition","gloss_tr":"gelenek","definition_tr":"Toplulukta kuşaklar boyunca aktarılan uygulama veya anlatı.","status":"candidate","form":"Tavöli"}
+{"concept":"psychology.identity","gloss_tr":"kişisel kimlik","definition_tr":"Kişinin benlik sürekliliği ve kendini tanımlaması; ad veya tanımlayıcı değildir.","status":"candidate","form":"Ayröma"}
+{"concept":"psychology.consciousness","gloss_tr":"bilinç","definition_tr":"Öznel farkındalık ve deneyim kapasitesi; hesaplama ile özdeş sayılmaz.","status":"candidate","form":"Öyalen"}
+{"concept":"psychology.self_awareness","gloss_tr":"öz farkındalık","definition_tr":"Kişinin kendi zihinsel veya bedensel durumlarını fark etmesi.","status":"candidate","form":"Ñavira"}
+{"concept":"psychology.motivation","gloss_tr":"motivasyon","definition_tr":"Eylemi başlatan veya sürdüren nedenler bütünü; yalnız kararlılık değildir.","status":"candidate","form":"Beyolu"}
+{"concept":"psychology.belonging","gloss_tr":"aidiyet hissi","definition_tr":"Kendini bir topluluğun kabul gören parçası olarak hissetme.","status":"candidate","form":"Roşavi"}
+{"concept":"psychology.disappointment","gloss_tr":"hayal kırıklığı","definition_tr":"Bir beklentinin gerçekleşmemesinden doğan olumsuz duygu.","status":"candidate","form":"Fayüna"}
+{"concept":"psychology.anxiety","gloss_tr":"kaygı","definition_tr":"Belirsiz veya gelecekteki tehdit hakkında gergin beklenti; anlık korku değildir.","status":"candidate","form":"Şöbena"}
+{"concept":"psychology.resilience","gloss_tr":"psikolojik dayanıklılık","definition_tr":"Zorluktan sonra uyumlanma ve toparlanma kapasitesi.","status":"candidate","form":"Döyala"}
+{"concept":"philosophy.existence","gloss_tr":"varoluş","definition_tr":"Bir şeyin var olması; biyolojik canlılıkla sınırlı değildir.","status":"candidate","form":"Aşöri"}
+{"concept":"philosophy.reality","gloss_tr":"gerçeklik","definition_tr":"Var olan durumların bütünü; tek önermenin doğruluğu değildir.","status":"candidate","form":"Şayolu"}
+{"concept":"philosophy.ethics","gloss_tr":"etik","definition_tr":"Doğru davranışın gerekçelerini araştıran normatif alan; hukukla özdeş değildir.","status":"candidate","form":"Ñeyora"}
+{"concept":"philosophy.justice","gloss_tr":"adalet","definition_tr":"Hak ve yükümlülüklerin hakkaniyetli uygulanması; yalnız yasal geçerlilik değildir.","status":"unresolved","form":null}
+{"concept":"philosophy.responsibility","gloss_tr":"sorumluluk","definition_tr":"Bir eylem veya sonuç hakkında hesap verme yükümlülüğü.","status":"candidate","form":"Teyöni"}
+{"concept":"philosophy.free_will","gloss_tr":"özgür irade","definition_tr":"Seçimin özerkliğiyle ilgili tartışılan kavram; varlığı dil tarafından varsayılmaz.","status":"candidate","form":"Hauröya"}
+{"concept":"philosophy.causation","gloss_tr":"nedensellik","definition_tr":"Bir olayın başka bir olay üzerinde neden oluşturması; korelasyon değildir.","status":"candidate","form":"Ñemori"}
+{"concept":"philosophy.meaning_of_life","gloss_tr":"yaşam amacı","definition_tr":"Kişinin yaşamını yönlendiren amaç veya anlam; tek evrensel amaç varsayılmaz.","status":"candidate","form":"Lavöya"}
+{"concept":"economy.market","gloss_tr":"ekonomik piyasa","definition_tr":"Alıcı ve satıcı ilişkilerinin oluşturduğu ekonomik düzen; fiziksel pazarla sınırlı değildir.","status":"candidate","form":"Pavöri"}
+{"concept":"economy.budget","gloss_tr":"bütçe","definition_tr":"Belirli dönem için planlanmış gelir ve gider dağılımı.","status":"candidate","form":"Dövaru"}
+{"concept":"economy.debt","gloss_tr":"borç","definition_tr":"Gelecekte ödeme veya iade yükümlülüğü; hediye değildir.","status":"candidate","form":"Öşaru"}
+{"concept":"economy.saving","gloss_tr":"tasarruf","definition_tr":"Gelecek kullanım için harcanmadan ayrılan kaynak.","status":"candidate","form":"Möñali"}
+{"concept":"economy.investment","gloss_tr":"yatırım","definition_tr":"Gelecekte fayda beklentisiyle kaynak tahsisi; kazanç garantisi değildir.","status":"candidate","form":"Feyöna"}
+{"concept":"economy.inflation","gloss_tr":"enflasyon","definition_tr":"Genel fiyat düzeyinin süreklilik gösteren artışı; tek fiyat artışı değildir.","status":"candidate","form":"Şövara"}
+{"concept":"economy.profit","gloss_tr":"kâr","definition_tr":"Tanımlı gelir ile maliyet arasındaki pozitif fark.","status":"candidate","form":"Vöyalu"}
+{"concept":"economy.insurance","gloss_tr":"sigorta","definition_tr":"Belirli riskin sözleşmeyle karşılanması; riskin yok edilmesi değildir.","status":"candidate","form":"Höñari"}
+{"concept":"government.government","gloss_tr":"hükûmet","definition_tr":"Kamusal yürütme yetkisini kullanan yönetim yapısı.","status":"candidate","form":"Şöñala"}
+{"concept":"government.citizenship","gloss_tr":"vatandaşlık","definition_tr":"Kişinin devletle hukuki üyelik bağı; ikametle aynı değildir.","status":"candidate","form":"Röñavi"}
+{"concept":"government.election","gloss_tr":"seçim (kamusal)","definition_tr":"Kamusal görev veya karar için usule bağlı toplu seçim.","status":"candidate","form":"Zeröya"}
+{"concept":"government.democracy","gloss_tr":"demokrasi","definition_tr":"Kamusal kararların halkın katılımına dayandığı yönetim ilkesi.","status":"candidate","form":"Şayöru"}
+{"concept":"government.court","gloss_tr":"mahkeme","definition_tr":"Uyuşmazlık ve hukuki iddiaları karara bağlayan kurum.","status":"candidate","form":"Jöñara"}
+{"concept":"government.privacy_right","gloss_tr":"özel hayat hakkı","definition_tr":"Mahremiyetin hukuki olarak korunan yönü; rıza ile aynı değildir.","status":"candidate","form":"Hüñora"}
+{"concept":"government.public_service","gloss_tr":"kamu hizmeti","definition_tr":"Kamu yararı için sunulan kurumsal hizmet.","status":"candidate","form":"Solöya"}
+{"concept":"government.policy","gloss_tr":"kamu politikası","definition_tr":"Kamusal hedefe yönelik genel eylem ve karar çerçevesi; tek yasa değildir.","status":"candidate","form":"Töyavi"}
+{"concept":"education.curriculum","gloss_tr":"müfredat","definition_tr":"Öğrenme hedefleri ve içeriklerin düzenli planı.","status":"candidate","form":"Nivöya"}
+{"concept":"education.exam","gloss_tr":"sınav","definition_tr":"Öğrenilmiş bilgi veya beceriyi ölçmek için uygulanan değerlendirme.","status":"unresolved","form":null}
+{"concept":"education.degree","gloss_tr":"akademik derece","definition_tr":"Belirli akademik programı tamamlama sonucunda verilen unvan.","status":"candidate","form":"Töbalu"}
+{"concept":"education.research_publication","gloss_tr":"bilimsel yayın","definition_tr":"Araştırma bulgularının erişilebilir bilimsel sunumu; her kitap değildir.","status":"candidate","form":"Lümöya"}
+{"concept":"education.library","gloss_tr":"kütüphane","definition_tr":"Bilgi kaynaklarını düzenleyip erişim sağlayan koleksiyon veya kurum.","status":"candidate","form":"Beyöli"}
+{"concept":"education.literacy","gloss_tr":"okuryazarlık","definition_tr":"Yazılı dili anlayıp kullanma becerisi; yalnız harf tanıma değildir.","status":"candidate","form":"Sivöri"}
+{"concept":"education.experiment_control","gloss_tr":"deney kontrolü","definition_tr":"Karşılaştırma için değişkenleri sınırlayan deneysel düzen.","status":"candidate","form":"Döyeri"}
+{"concept":"education.peer_review","gloss_tr":"akran değerlendirmesi","definition_tr":"Çalışmanın aynı alan uzmanlarınca eleştirel incelenmesi.","status":"candidate","form":"Ñarövi"}
+{"concept":"technology.database","gloss_tr":"veritabanı","definition_tr":"Sorgulanabilir şekilde düzenlenmiş veri koleksiyonu; tek dosya değildir.","status":"candidate","form":"Aröya"}
+{"concept":"technology.interface","gloss_tr":"arayüz","definition_tr":"Sistemler veya kullanıcı ile sistem arasındaki etkileşim sınırı.","status":"candidate","form":"Lenöri"}
+{"concept":"technology.protocol","gloss_tr":"protokol","definition_tr":"İletişim katılımcılarının izlediği mesaj ve davranış kuralları.","status":"candidate","form":"Vesöya"}
+{"concept":"technology.permission_token","gloss_tr":"erişim belirteci","definition_tr":"Belirli erişim kapsamını temsil eden doğrulanabilir veri; gerçek yetki ayrıca denetlenir.","status":"unresolved","form":null}
+{"concept":"technology.version","gloss_tr":"sürüm","definition_tr":"Bir yapıtın ayırt edilebilir geliştirme durumu.","status":"candidate","form":"Neyöri"}
+{"concept":"technology.simulation","gloss_tr":"simülasyon","definition_tr":"Bir modelin koşullar altında davranışının işletilmesi; fiziksel deneyle aynı değildir.","status":"candidate","form":"Böñeri"}
+{"concept":"technology.training_model","gloss_tr":"model eğitimi","definition_tr":"Bir hesaplamalı modelin veriye göre parametre veya davranış ayarlaması.","status":"candidate","form":"Beñora"}
+{"concept":"technology.malfunction","gloss_tr":"arıza","definition_tr":"Bir sistemin beklenen işlevinden sapması; her hata arıza değildir.","status":"candidate","form":"Vöşeri"}
+{"concept":"science.entropy","gloss_tr":"entropi","definition_tr":"Termodinamik veya bilgi teorisinde bağlama özgü ölçü; gündelik düzensizlikle özdeş değildir.","status":"unresolved","form":null}
+{"concept":"science.particle","gloss_tr":"parçacık","definition_tr":"Modelde ayrık fiziksel varlık; her küçük nesne değildir.","status":"candidate","form":"Veyölu"}
+{"concept":"science.wave","gloss_tr":"dalga","definition_tr":"Uzay veya zaman boyunca yayılan salınım veya bozuntu.","status":"candidate","form":"Fayöri"}
+{"concept":"science.field","gloss_tr":"fiziksel alan","definition_tr":"Uzay-zaman noktalarına fiziksel nicelik atayan yapı.","status":"candidate","form":"Geyöla"}
+{"concept":"science.charge","gloss_tr":"elektrik yükü","definition_tr":"Elektromanyetik etkileşimle ilişkili fiziksel nicelik; akım değildir.","status":"unresolved","form":null}
+{"concept":"science.correlation","gloss_tr":"korelasyon","definition_tr":"Değişkenlerin istatistiksel birlikte değişimi; nedensellik kanıtı değildir.","status":"unresolved","form":null}
+{"concept":"science.uncertainty_measure","gloss_tr":"ölçüm belirsizliği","definition_tr":"Ölçülen değere atfedilen yayılım veya belirsizlik niceliği.","status":"candidate","form":"Şevöra"}
+{"concept":"science.reproducibility","gloss_tr":"yeniden üretilebilirlik","definition_tr":"Belirtilmiş koşullarda bağımsız çalışma ile sonucun yeniden elde edilebilmesi.","status":"candidate","form":"Süñavi"}
