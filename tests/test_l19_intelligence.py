@@ -97,6 +97,17 @@ class IntelligenceTests(unittest.TestCase):
         for name,x in a["results"].items():
             self.assertEqual(x["cases"],37)
             self.assertEqual(x["expected_behavior"],37,(name,x["failures"]))
+    def test_scope_and_custodian_overlap(self):
+        a=l.scope_cost(self.rows)
+        self.assertEqual(a["count"],16)
+        self.assertTrue(a["full_ast_roundtrip_verified"])
+        self.assertEqual(a["totals"]["written"]["utf8_bytes"],617)
+        self.assertEqual(a["totals"]["audible_marker_text"]["utf8_bytes"],721)
+        p=d.custodian_overlap([self.rows[0]])
+        self.assertEqual(p["overlap_count"],1)
+        self.assertFalse(p["private_text_included"])
+        self.assertFalse(p["independence_verified"])
+        self.assertNotIn(self.rows[0]["alei"],json.dumps(p,ensure_ascii=False))
     def test_data_gates(self):
         p=self.prepared
         self.assertEqual(p["count"],1047)
