@@ -32,7 +32,7 @@ def make_practice(count=5, seed=0, direction="alei-to-tr", reveal=False,
         question = row["text"] if direction == "alei-to-tr" else row["source_gloss_tr"]
         answer = row["source_gloss_tr"] if direction == "alei-to-tr" else row["text"]
         exercise = {
-            "exercise_id": f"alei-v1-\u007brow['number']:03d\u007d",
+            "exercise_id": f"alei-v1-{row['number']:03d}",
             "source_id": row["source_id"],
             "source_line": row["source_line"],
             "direction": direction,
