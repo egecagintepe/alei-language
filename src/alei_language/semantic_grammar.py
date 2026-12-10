@@ -188,7 +188,7 @@ def analyze_l6_sentence(text: str, version: str = '1.1.0') -> SentenceAST:
                 )
 
     # 3. Clause Coordination with canonical 'ya' ("and")
-    if ' ya ' in f" {clean_text} ":
+    if re.search(r'\sya\s', f" {clean_text.lower()} "):
         return _parse_coordinate_sentence(raw, clean_text, punct, version)
 
     # 4. Conditional / Concessive / Counterfactual Complex Sentences
@@ -211,14 +211,15 @@ def _parse_quotative_sentence(raw: str, clean_text: str, punct: str, version: st
 
     # Parse matrix clause
     frame_ast = _parse_single_clause(frame_part, frame_part, '', version)
-    if frame_ast.predicate and frame_ast.predicate.verb_lemma != 'vesen':
-        frame_ast.diagnostics.append(f"Speech frame contains non-speech verb '{frame_ast.predicate.verb_lemma}'.")
+    if not frame_ast.predicate or frame_ast.predicate.verb_lemma != 'vesen':
+        frame_ast.status = 'unsupported'
+        frame_ast.diagnostics.append("Quotation frame requires a validated speech verb 'vesen'.")
 
     # Recursively parse embedded quotation
     quote_ast = analyze_l6_sentence(quote_part, version=version)
 
     res = SentenceAST(
-        status='supported' if frame_ast.status == 'supported' and quote_ast.status in ('supported', 'ambiguous') else 'unsupported',
+        status='supported' if frame_ast.status == 'supported' and quote_ast.status == 'supported' else 'unsupported',
         construction='quotative',
         speech_act='quotation',
         subject=frame_ast.subject,
@@ -235,14 +236,14 @@ def _parse_quotative_sentence(raw: str, clean_text: str, punct: str, version: st
             'quote_text': quote_part,
             'quote_ast': quote_ast.to_dict()
         }],
-        diagnostics=[f"Quotative frame with speech verb 'vesen'; embedded quote status: {quote_ast.status}."]
+        diagnostics=[f"Quotative validation: frame={frame_ast.status}; quote={quote_ast.status}."] + frame_ast.diagnostics + quote_ast.diagnostics
     )
     return res
 
 
 def _parse_coordinate_sentence(raw: str, clean_text: str, punct: str, version: str) -> SentenceAST:
     """Parse coordinate sentence joined by canonical 'ya' with independent features."""
-    parts = clean_text.split(' ya ')
+    parts = re.split(r'\s+ya\s+', clean_text, flags=re.IGNORECASE)
     clause_asts: List[SentenceAST] = []
     all_supported = True
 
@@ -284,6 +285,20 @@ def _parse_conditional_sentence(raw: str, parts: List[str], punct: str, version:
     if is_conditional or is_concessive:
         if ' da ' in f" {ant_text.lower()} " and (' da va ' in f" {con_text.lower()} " or con_text.lower().endswith(' da va')):
             is_counterfactual = True
+
+    # Validate the antecedent as an actual clause, not merely the presence of 'şe'.
+    # An unknown token or an incomplete verb frame must never license the consequent.
+    antecedent_body = ant_text[len(ant_words[0]):].strip()
+    antecedent_ast = _parse_single_clause(antecedent_body, antecedent_body, '', version)
+    if antecedent_ast.status != 'supported':
+        return SentenceAST(
+            status=antecedent_ast.status if antecedent_ast.status == 'unknown_lexeme' else 'unsupported',
+            construction='complex_conditional',
+            raw_text=raw,
+            version=version,
+            is_experimental=True,
+            diagnostics=[f"Conditional antecedent not validated ({antecedent_ast.status})."] + antecedent_ast.diagnostics
+        )
 
     # Parse matrix clause (consequent)
     matrix_ast = _parse_single_clause(con_text, con_text, punct, version)
@@ -330,6 +345,15 @@ def _parse_single_clause(raw: str, clean_text: str, punct: str, version: str) ->
     tokens = [t.strip(',;') for t in clean_text.split() if t.strip(',;')]
     if not tokens:
         ast.status = 'unsupported'
+        ast.diagnostics.append("Clause has no tokens.")
+        return ast
+
+    # Recursive contexts (coordination, quotation, conditions) must also be
+    # grounded in the lexicon; the top-level audit alone is insufficient.
+    unknowns = [tok for tok in tokens if not validate_token(tok, version=version, mode='l6')[0]]
+    if unknowns:
+        ast.status = 'unknown_lexeme'
+        ast.diagnostics.append(f"Unregistered lexeme(s) in clause: {', '.join(unknowns)}.")
         return ast
 
     # 1. Question Particle 'le'
@@ -372,11 +396,24 @@ def _parse_single_clause(raw: str, clean_text: str, punct: str, version: str) ->
     if 'peli' in toks_lower:
         peli_idx = toks_lower.index('peli')
         quality = tokens[peli_idx + 1] if peli_idx + 1 < len(tokens) else None
+        quality_rec = lookup(quality, version=version) if quality else []
+        quality_analysis = analyze(quality, version=version) if quality else {}
+        quality_is_valid = (any(r.get('part_of_speech') == 'quality' for r in quality_rec)
+                            or any(c.get('operation') == 'quality_derivation'
+                                   for c in quality_analysis.get('candidates', [])))
         standard = None
-        if 'nera' in toks_lower:
+        has_nera = 'nera' in toks_lower
+        if has_nera:
             nera_idx = toks_lower.index('nera')
-            if nera_idx > peli_idx + 1:
+            if nera_idx > peli_idx + 2 and nera_idx == len(tokens) - 1:
                 standard = " ".join(tokens[peli_idx + 2:nera_idx])
+        trailing_without_nera = not has_nera and len(tokens) > peli_idx + 2
+        if not quality_is_valid or (has_nera and not standard) or trailing_without_nera:
+            ast.status = 'unsupported'
+            ast.diagnostics.append("Malformed comparative: expected 'peli' + attested quality + optional nominal standard ending in 'nera'.")
+        if 'fi' in toks_lower[peli_idx+1:]:
+            ast.status = 'unsupported'
+            ast.diagnostics.append("Ablative 'fi' cannot replace comparative 'nera'.")
         ast.comparative = {
             'is_comparative': True,
             'marker': 'peli',
@@ -386,6 +423,10 @@ def _parse_single_clause(raw: str, clean_text: str, punct: str, version: str) ->
             'degree': 'comparative'
         }
         ast.diagnostics.append(f"Canonical comparison detected via 'peli' (more) and 'nera' (compared with); standard: '{standard}'.")
+
+    if 'nera' in toks_lower and 'peli' not in toks_lower:
+        ast.status = 'unsupported'
+        ast.diagnostics.append("Comparative 'nera' requires a preceding 'peli' construction.")
 
     # Flag non-canonical comparison using ablative 'fi'
     if 'fi' in toks_lower and not ast.comparative:
@@ -497,6 +538,10 @@ def _parse_single_clause(raw: str, clean_text: str, punct: str, version: str) ->
 
     # 6. Extract Subject, Verb, Arguments, and Voice
     _resolve_arguments_and_valency(tokens, ast, version, punct=punct)
+
+    if ast.comparative and not ast.subject:
+        ast.status = 'unsupported'
+        ast.diagnostics.append("Comparative construction requires a validated subject.")
 
     # 7. Imperative Speech Act Check
     if punct == '!':
