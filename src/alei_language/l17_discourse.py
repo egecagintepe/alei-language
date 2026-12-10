@@ -20,6 +20,9 @@ def slots(tree):
                     expressed[path+"."+name]={"role":role,"np":value}
         elif k=="state":
             if n["subject"].get("kind")=="np": expressed[path+".subject"]={"role":"StateHolder","np":n["subject"]}
+        elif k=="comparative":
+            expressed[path+".subject"]={"role":"ComparedEntity","np":n["subject"]}
+            expressed[path+".comparator"]={"role":"ComparisonStandard","np":n["comparator"]}
         elif k=="voice":
             expressed[path+".patient"]={"role":"Patient","np":n["patient"]}
             if n["agent"] is not None: expressed[path+".agent"]={"role":"Agent","np":n["agent"]}
