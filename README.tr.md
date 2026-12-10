@@ -181,6 +181,11 @@ Dilbilimcilerin, yapay dil meraklılarının, yazarların, eğitimcilerin ve yaz
 ### Kaynak temelli dil araçları
 
 ```bash
+# Aynı rastgele başlangıçla beş kaynak temelli alıştırma (cevaplar gizli)
+python -m alei_language.cli practice --count 5 --seed 42
+# Cevapları ve kaynak notlarını göster
+python -m alei_language.cli practice --count 5 --seed 42 --reveal
+
 # 101 kaynak örnekten 19. cümlenin satır ve yardımcı inceleme kayıtları
 python -m alei_language.cli audit-examples --number 19
 
