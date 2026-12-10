@@ -1,0 +1,26 @@
+{"id":"L9-R01","disposition":"advance","note":"Distinct astronomical class; clarify Sun is a member, not excluded by its proper/common name.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R02","disposition":"advance","note":"Digital file differs from data and log; define directory separately later.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R03","disposition":"compare","note":"Compare historical Yan; do not adopt both as generic error.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R04","disposition":"advance","note":"Identifier is distinct from name/code; preserve opaque strings.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R05","disposition":"advance","note":"Execution event differs from task or generic process.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R06","disposition":"advance","note":"Doubt differs from curiosity; separate doubt from negation.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R07","disposition":"advance","note":"Numerical probability distinct from ability; proposition required for complete reading.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R08","disposition":"advance","note":"Subjective certainty distinct from proof and truth.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R09","disposition":"advance","note":"Relative temporal earliness; reference time required.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R10","disposition":"compare","note":"Past wish root may overlexicalize irrealis; compare general wish plus counterfactual syntax.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R11","disposition":"compare","note":"Compare shorter Şul; acoustic absence differs from inner peace.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R12","disposition":"advance","note":"Crossing requires boundary, distinct from going.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R13","disposition":"advance","note":"Deadline is a time bound, not a duration or appointment.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L9-R14","disposition":"advance","note":"Outcome failure differs from an error event.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R01","disposition":"advance","note":"General energy distinguished from Zürel; power separately proposed.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R02","disposition":"advance","note":"Matter differs from specific material.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R03","disposition":"advance","note":"Physical force differs from will and weight.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R04","disposition":"advance","note":"Temperature differs from heat transfer and felt warmth.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R05","disposition":"compare","note":"Şevrim and Şevrak have close written forms; compare auditory confusion and alternative derivations.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R06","disposition":"defer","note":"Source §4.10 mentions Beral for unit and price, whereas roots: Beral = price. Resolve ambiguity before adoption; compare Şevrak vs compositional alternative.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R07","disposition":"advance","note":"Truth distinct from evidence and subjective certainty.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R08","disposition":"advance","note":"Regret differs from sadness and wish.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R09","disposition":"advance","note":"Promise distinct from contract and permission.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R10","disposition":"advance","note":"Clock device differs from time and duration.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R11","disposition":"compare","note":"Region noun vs productive spatial relation; test bounded containment.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
+{"id":"L12-R12","disposition":"compare","note":"Exterior region vs productive spatial relation; test contrast with distance.","review":"project_ai_semantic_triage","owner_adopted":false,"independent_review":false}
