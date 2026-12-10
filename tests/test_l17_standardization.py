@@ -74,7 +74,7 @@ class StandardizationTests(unittest.TestCase):
         for x in ("0","-12.500","9999","10000","123456789012345678901234567890.0100","-0.00","9"*64+"."+"1"*64):
             self.assertEqual(decode(encode(x)),("number",x))
         self.assertEqual(decode(encode("00042","identifier")),("identifier","00042"))
-        for x in ("dai zui ena","joi","joi ena pada davi","ne joi ena","dai ena pada","dai ena "+"ena "*64):
+        for x in ("   ","dai zui ena","joi","joi ena pada davi","ne joi ena","dai ena pada","dai ena "+"ena "*64):
             with self.subTest(x=x),self.assertRaises(ValueError): decode(x)
 
     def test_units(self):
@@ -118,6 +118,32 @@ class StandardizationTests(unittest.TestCase):
         self.assertEqual(marker_audit()["orthographic_issues"],{})
         self.assertEqual(name_audit()["unresolved_collisions"],[])
         self.assertEqual(name_audit()["orthographic_issues"],{})
+
+    def test_comparison_focus_and_hortative(self):
+        r=report("Mei ri lem peli lavari Sai ri lem nera.")
+        self.assertEqual(r["tree"]["quality"],"lavari")
+        self.assertEqual(r["tree"]["comparator"]["possessor"]["head"],"sai")
+        self.assertEqual(report("Mei el saelen sain.")["tree"]["slot"],"subject")
+        self.assertEqual(report("Mei da sileven tüvanan el.")["tree"]["slot"],"object")
+        r=report("Mei naelen mi nemin.")
+        self.assertEqual(r["tree"]["modifier"],"approximate_amount")
+        self.assertIsNone(r["tree"]["child"]["object"]["quantity"])
+        self.assertEqual(report("Jü hae Meina avelen lem ta vau.")["speech_act"],"hortative")
+        for t in ("Mei peli [ Sai süli ] Sai nera.","Mei el naelen mi nemin.",
+                  "Jü [ Sai avelen ].","Ne [ jü [ meina avelen ] ].","Mei naelen mi teli tüvanan."):
+            with self.subTest(t=t),self.assertRaises(ValueError): report(t)
+
+    def test_new_corpus_and_export(self):
+        from alei_language.l17_data import check,dataset
+        c=check()
+        self.assertEqual(c["count"],36)
+        self.assertEqual(c["failures"],[],c["failures"])
+        self.assertEqual(c["structurally_recognized"],36)
+        d=dataset()
+        self.assertEqual(d["count"],413)
+        self.assertTrue(all(not x["blind_evaluation_eligible"] for x in d["records"]))
+        self.assertFalse(d["training_ready"])
+        self.assertEqual(d["jsonl_sha256"],dataset()["jsonl_sha256"])
 
     def test_cli(self):
         for args in (["l17-message","vo [ lüra da falen ]."],["l17-number","00042","--direction","encode","--kind","identifier"],
