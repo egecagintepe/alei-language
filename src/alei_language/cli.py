@@ -48,6 +48,10 @@ def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
     sub.add_parser('l19-baseline',help='Measured deterministic typed-field benchmark')
+    sub.add_parser('l19-reference',help='Pinned language reference without benchmark gold')
+    cmp19=sub.add_parser('l19-compare',help='Score three languages on identical paired cohort')
+    cmp19.add_argument('responses')
+    cmp19.add_argument('--custodian-cases')
     sub.add_parser('l19-cost',help='Paired descriptive surface cost')
     sub.add_parser('l19-robustness',help='Controlled perturbation experiment')
     sub.add_parser('l19-data',help='Quarantined and group-disjoint development splits')
@@ -63,6 +67,7 @@ def main():
         command.add_argument('--custodian-cases',help='External case JSONL kept outside public repository')
         if name in ('l19-packet','l19-score'):
             command.add_argument('--language',choices=('alei','tr','en'),default='alei')
+            command.add_argument('--paired',action='store_true')
         if name in ('l19-encoder','l19-decoder','l19-transmission-score'):
             command.add_argument('--source',choices=('alei','tr','en'),default='tr')
             command.add_argument('--target',choices=('alei','tr','en'),default='alei')
@@ -201,6 +206,8 @@ def main():
     try:
         if args.command=='validate': result=validate()
         elif args.command=='l19-baseline': result=l19_bench.baseline()
+        elif args.command=='l19-reference': result=l19_bench.reference_packet()
+        elif args.command=='l19-compare': result=l19_bench.compare_channels(l19_bench.cases(args.custodian_cases,external=True) if args.custodian_cases else l19_bench.cases(),json.loads(Path(args.responses).read_text(encoding='utf-8')))
         elif args.command=='l19-cost': result=l19_bench.costs()
         elif args.command=='l19-robustness': result=l19_language.robustness()
         elif args.command=='l19-data': result=l19_data.prepare()
@@ -210,9 +217,9 @@ def main():
         elif args.command in ('l19-packet','l19-score','l19-encoder','l19-decoder','l19-transmission-score'):
             rows=l19_bench.cases(args.custodian_cases,external=True) if args.custodian_cases else l19_bench.cases()
             load=lambda path:json.loads(Path(path).read_text(encoding='utf-8'))
-            if args.command=='l19-packet': result=l19_bench.packet(rows,args.language)
+            if args.command=='l19-packet': result=l19_bench.packet(rows,args.language,args.paired)
             elif args.command=='l19-score':
-                selected=rows if args.language=='alei' else [r for r in rows if r.get('paired_cost_eligible')]
+                selected=rows if args.language=='alei' and not args.paired else [r for r in rows if r.get('paired_cost_eligible')]
                 result=l19_bench.score(selected,load(args.responses))
             elif args.command=='l19-encoder': result=l19_transmission.encoder_packet(rows,args.source,args.target)
             elif args.command=='l19-decoder': result=l19_transmission.decoder_packet(rows,load(args.encoder),args.source,args.target)
