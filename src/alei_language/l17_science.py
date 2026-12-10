@@ -6,7 +6,11 @@ preserved. Temperature conversion distinguishes absolute from differences.
 """
 from fractions import Fraction as F
 from .lexicon import normalize
-from .numerals import encode_number, decode_number
+from .l17_numbers import encode, decode
+from .orthography import validate
+from .l16_lexicon import inventories, ALL_MARKERS
+from .l9_lexicon import proposed_forms
+from .l14_lexicon import read
 from .l15_science import UNITS as OLD_UNITS, QUANTITIES as OLD_QUANTITIES
 
 # Base symbol, proposed spoken base name, quantity, multiplier, additive offset.
@@ -54,14 +58,13 @@ def parse(text):
         u,unit=matches[0]; raw=words[1:len(words)-len(u.split())]
     name,kind,scale,offset=UNITS[unit]
     if kind!=QUANTITIES[head]: raise ValueError("Quantity/unit mismatch.")
-    negative=bool(raw and normalize(raw[0]) in {"-","ne"})
-    if negative: raw=raw[1:]
-    number=decode_number(" ".join(raw))
-    decimal=("-" if negative else "")+number
+    if raw and raw[0]=="-": raw=["ne"]+raw[1:]
+    value_kind,decimal=decode(" ".join(raw))
+    if value_kind!="number": raise ValueError("Identifier is not a physical quantity.")
     value=F(decimal); si=value*scale+offset
     if kind=="thermodynamic_temperature" and si<0: raise ValueError("Below absolute zero.")
     return {"head":head,"kind":kind,"unit":unit,"decimal":decimal,"value":value,"si":si,
-            "spoken":head+" "+("ne " if negative else "")+encode_number(number)+" "+name}
+            "spoken":head+" "+encode(decimal)+" "+name}
 
 def report(text,target=None):
     p=parse(text); converted=None
@@ -84,3 +87,15 @@ def equation(name, left, right):
     return {"profile":"alei-l17-science-dev-1","equation":name,
             "left":report(left),"right":report(right),"result":{**exact(result),"unit":unit},
             "measurement_verified":False,"owner_adopted":False}
+
+def name_audit():
+    _,compat,prior,new=inventories()
+    reserved={normalize(x["canonical_spelling"]) for x in compat}|ALL_MARKERS
+    reserved|={f for x in prior+new for f in proposed_forms(x).values()}
+    reserved|={normalize(x["candidate_spelling"]) for x in read("proposed-lexemes.jsonl")}
+    expected={"sülav","fimar"}
+    words={w for name,_,_,_ in UNITS.values() for w in name.split()}
+    return {"unit_count":len(UNITS),"unit_name_words":sorted(words),
+            "source_time_words":sorted(expected),"unresolved_collisions":sorted((words&reserved)-expected),
+            "orthographic_issues":{w:validate(w) for w in words if validate(w)},
+            "owner_adopted":False}
