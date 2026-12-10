@@ -533,6 +533,36 @@ def _parse_single_clause(raw: str, clean_text: str, punct: str, version: str) ->
                 })
                 ast.diagnostics.append(f"Post-nominal Subject Relative Clause: Head '{head_noun}' is Agent of embedded clause.")
 
+            # This is a recognizer, not a linguistic verdict. Never accept
+            # a relative clause solely because a token ends with -en.
+            embedded_verbs = [(t, get_valency_frame(t.lower()))
+                              for t in rel_clause_tokens if get_valency_frame(t.lower())]
+            if len(embedded_verbs) != 1:
+                ast.status = 'unsupported'
+                ast.diagnostics.append("Relative clause lacks one unambiguous registered embedded predicate.")
+            else:
+                embedded_verb, embedded_frame = embedded_verbs[0]
+                if is_obj_rel and 'Patient' not in embedded_frame.get('roles', []):
+                    ast.status = 'unsupported'
+                    ast.diagnostics.append(
+                        f"Object relative cannot assign Patient to its head: '{embedded_verb}' has no Patient role."
+                    )
+                elif not is_obj_rel:
+                    required_object = {'Patient', 'Stimulus'} & set(embedded_frame.get('obligatory', []))
+                    if required_object:
+                        verb_index = rel_clause_tokens.index(embedded_verb)
+                        embedded_tail = rel_clause_tokens[verb_index + 1:]
+                        has_object = any(
+                            t.lower() in PRONOUNS_ACC or
+                            validate_token(t, version=version, mode='l6')[1] == 'nominal_object'
+                            for t in embedded_tail
+                        )
+                        if not has_object:
+                            ast.status = 'unsupported'
+                            ast.diagnostics.append(
+                                f"Embedded predicate '{embedded_verb}' has an unexpressed obligatory object role."
+                            )
+
             if matrix_rem_tokens:
                 tokens = tokens[:ke_idx] + matrix_rem_tokens
 
