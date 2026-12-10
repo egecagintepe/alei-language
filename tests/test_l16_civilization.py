@@ -2,7 +2,7 @@ import json
 import subprocess
 import sys
 import unittest
-from alei_language.lexicon import lookup
+from alei_language.lexicon import ROOT, lookup
 from alei_language.l16_lexicon import audit, review, catalog, inspect
 from alei_language.l16_grammar import report, inventory_report
 from alei_language.l16_data import check_corpus, dataset
@@ -25,11 +25,20 @@ class CivilizationTests(unittest.TestCase):
         self.assertEqual(sum(a["recommendations"].values()),58)
         self.assertTrue(all(x["decision"] is None and not x["owner_adopted"] for x in a["records"]))
         self.assertFalse(a["release_ready"])
+        path=ROOT/"governance/proposals/l16-v1.2-candidate-decisions.jsonl"
+        rows=[json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual(len(rows),122)
+        self.assertEqual(len({x["id"] for x in rows}),122)
+        self.assertTrue(all(x["decision"] is None and not x["owner_adopted"] for x in rows))
+        self.assertEqual({x["id"]:x["recommendation"] for x in rows if x["recommendation"]!="new_proposal"},
+                         {x["id"]:x["recommendation"] for x in a["records"]})
+        self.assertEqual(sum(x["recommendation"]=="new_proposal" for x in rows),64)
 
     def test_inventory_and_provenance(self):
         a=inventory_report()
-        self.assertGreater(a["nominal_heads"],490)
-        self.assertGreater(a["qualities"],60)
+        self.assertEqual(a["nominal_heads"],519)
+        self.assertEqual(a["qualities"],74)
+        self.assertEqual(a["registered_verbs"],105)
         self.assertGreater(a["framed_predicates"],60)
         self.assertFalse(a["owner_adopted"])
         self.assertFalse(lookup("arüva","1.1.0"))
@@ -126,7 +135,7 @@ class CivilizationTests(unittest.TestCase):
 
     def test_combined_corpus(self):
         a=dataset()
-        self.assertGreater(a["count"],370)
+        self.assertEqual(a["count"],377)
         self.assertLess(a["distinct_surface_keys"],a["count"])
         self.assertTrue(a["duplicate_surface_groups"])
         self.assertFalse(a["training_ready"])
