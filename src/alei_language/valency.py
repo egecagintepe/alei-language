@@ -164,12 +164,12 @@ VERB_VALENCY_FRAMES: Dict[str, Dict[str, Any]] = {
         'semantic_note': 'Modal dynamic ability verb taking ke complement.'
     },
     'ünaren': {
-        'class': 'modal_epistemic',
-        'roles': ['Experiencer', 'Proposition'],
-        'obligatory': ['Experiencer', 'Proposition'],
+        'class': 'modal_transitive',
+        'roles': ['Experiencer', 'Goal'],
+        'obligatory': ['Experiencer', 'Goal'],
         'subject_role': 'Experiencer',
-        'gloss_tr': 'bilmek',
-        'semantic_note': 'Epistemic verb governing ke complement.'
+        'gloss_tr': 'ihtiyaç duymak',
+        'semantic_note': 'Need, not knowledge. Attested lexemes:774; v1.0 §4.7 and example #30. The need may be an object or ke complement.'
     },
     'davelen': {
         'class': 'ditransitive',
