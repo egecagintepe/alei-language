@@ -18,7 +18,7 @@ BINARY={"şe":"conditional","şe-el":"concessive","şae":"counterfactual"}
 UNARY={"ne":"proposition_negation","nau":"past_experiential_negation"}
 PATIENT_VERBS={"falen","dumen","nesalen","sileven","yelaren","yenilen","lümalen","tüsimen","javen","püvelen","feraven","nüselen"}
 MIDDLE={"falen","dumen","nesalen"}
-NEW_MARKERS={OPEN,CLOSE,"jau","fau","şae","nau","il","jor"}
+NEW_MARKERS={OPEN,CLOSE,"jau","fau","şae","nau","il","jor","jü","dai","joi"}
 ALL_OPERATORS=NEW_MARKERS|{"sam","vo","şe-el"}
 LINKS=base.LINKS
 
@@ -47,6 +47,37 @@ def _ordinary(tokens,depth,gap=False):
     # as lexical words. L16 brackets remain valid within ordinary leaves.
     node=base.expr(tokens,depth,False,gap)
     return node
+
+def comparative(tokens,depth):
+    if tokens.count("peli")!=1 or tokens[-1]!="nera":
+        raise ValueError("Expected explicit comparison with nera.")
+    i=tokens.index("peli")
+    if i<1 or len(tokens)<i+4 or tokens[i+1] not in base.QUALITIES:
+        raise ValueError("Comparison needs a subject, quality and comparator.")
+    subject, (neg,tense,aspect)=base.peel(tokens[:i])
+    if aspect!="unmarked": raise ValueError("Comparison is a state, not a progressive event.")
+    return {"kind":"comparative","subject":_np(subject,depth+1),"quality":tokens[i+1],
+            "comparator":_np(tokens[i+2:-1],depth+1),"negated":neg,"tense":tense}
+
+def nominal_focus(tokens,depth,marker):
+    if tokens.count(marker)!=1: raise ValueError("One nominal modifier per leaf.")
+    i=tokens.index(marker); stripped=tokens[:i]+tokens[i+1:]
+    clause=_ordinary(stripped,depth)
+    if clause["kind"]!="verb" or clause["complement"] is not None:
+        raise ValueError("Nominal focus/approximation requires a simple event.")
+    matches=[]
+    for slot in ("subject","object"):
+        item=clause[slot]
+        if not item or item["kind"]!="np": continue
+        surface=base.tokenize(base.render_np(item))
+        if marker=="el":
+            ok=i>=len(surface) and tokens[i-len(surface):i]==surface
+        else:
+            ok=tokens[i+1:i+1+len(surface)]==surface and item["head"] not in base.PRONOUNS|base.WH_HEADS and item["quantity"] is None
+        if ok: matches.append(slot)
+    if len(matches)!=1: raise ValueError("Modifier has no unique nominal target.")
+    return {"kind":"nominal_modifier","modifier":"additive" if marker=="el" else "approximate_amount",
+            "slot":matches[0],"child":clause}
 
 def parse(tokens,depth=0,gap=False):
     base.bounded(depth)
@@ -91,6 +122,12 @@ def parse(tokens,depth=0,gap=False):
         event={k:v for k,v in clause.items() if k not in ("subject","subject_role","object","object_role","order")}
         return {"kind":"voice","voice":"middle" if head=="vo" else "passive",
                 "patient":patient,"agent":agent,"event":event,"agent_unexpressed":head=="il" and agent is None}
+    if head=="jü":
+        body,=_groups(tokens[1:],1)
+        event=_ordinary(body,depth+1)
+        if event["kind"]!="verb" or event["subject"] is None or event["subject"].get("head")!="meina" or event["tense"]!="unmarked":
+            raise ValueError("Hortative requires an explicit we-subject and unmarked tense.")
+        return {"kind":"hortative","event":event}
     if head=="jor":
         causer,body=_groups(tokens[1:],2)
         event=_ordinary(body,depth+1)
@@ -101,6 +138,10 @@ def parse(tokens,depth=0,gap=False):
     if len(cuts)==1:
         i,w=cuts[0]
         return {"kind":reverse[w],"left":parse(tokens[:i],depth+1,gap),"right":parse(tokens[i+1:],depth+1,gap)}
+    if "peli" in tokens or "nera" in tokens: return comparative(tokens,depth)
+    if "el" in tokens and "mi" in tokens: raise ValueError("Combined nominal modifiers not yet supported.")
+    if "el" in tokens: return nominal_focus(tokens,depth,"el")
+    if "mi" in tokens: return nominal_focus(tokens,depth,"mi")
     # Standard comma conditional continues to work. A new operator with no
     # explicit group never silently acquires a different meaning.
     if any(isinstance(t,str) and t in ALL_OPERATORS for t in tokens):
@@ -119,6 +160,15 @@ def render(node):
         c={**node["event"],"subject":node["patient"],"subject_role":"Patient","object":None,"object_role":None,"order":"SV"}
         return ("vo" if node["voice"]=="middle" else "il")+" "+group(c)+(" "+noun(node["agent"]) if node["agent"] else "")
     if k=="causative": return "jor "+noun(node["causer"])+" "+group(node["event"])
+    if k=="hortative": return "jü "+group(node["event"])
+    if k=="comparative": return " ".join(x for x in (base.render_np(node["subject"]),"ne" if node["negated"] else "",base.TENSE[node["tense"]],"peli",node["quality"],base.render_np(node["comparator"]),"nera") if x)
+    if k=="nominal_modifier":
+        c=node["child"]; surface=base.render_np(c[node["slot"]]); tokens=base.tokenize(base.render(c)); piece=base.tokenize(surface)
+        matches=[i for i in range(len(tokens)-len(piece)+1) if tokens[i:i+len(piece)]==piece]
+        if len(matches)!=1 or any(not isinstance(t,str) for t in tokens): raise ValueError("Cannot render ambiguous or grouped focus target.")
+        pos=matches[0]+(len(piece) if node["modifier"]=="additive" else 0)
+        tokens.insert(pos,"el" if node["modifier"]=="additive" else "mi")
+        return " ".join(tokens)
     if k in LINKS: return group(node["left"])+" "+LINKS[k]+" "+group(node["right"])
     return base.render(node)
 
@@ -142,7 +192,7 @@ def report(text):
     # Existing everyday, polar/content and imperative grammar remains usable.
     # Extended operators are assertions only until question/command scope is designed.
     words=set(re.findall(r"[\wñŋş]+(?:-[\wñŋş]+)*",normalized))
-    extended=bool(words&ALL_OPERATORS) or bool(re.search(r"(?:^|\s)ne\s+\[",normalized))
+    extended=bool(words&(ALL_OPERATORS|{"el","mi","peli","nera"})) or bool(re.search(r"(?:^|\s)ne\s+\[",normalized))
     if not extended:
         ordinary=base.report(normalized)
         written=ordinary["normalized_alei"]
