@@ -15,11 +15,16 @@ from .l10_grammar import encode_message as encode_l10, report as report_l10
 from .l10_bench import development_report
 from .academy import curriculum, lesson, check_answer
 from .bench import packet as bench_packet, score_file as bench_score_file
+from .transmission import encoder_packet, decoder_packet
+from pathlib import Path
 
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
     sub.add_parser('bench-packet',help='Export open development questions without reference answers')
+    sub.add_parser('bench-encoder',help='Export source intentions for a separate encoder session')
+    decoder=sub.add_parser('bench-decoder',help='Export only encoder Alei text for a separate decoder session')
+    decoder.add_argument('encoder_file')
     bench=sub.add_parser('bench-score',help='Score a JSON response list against public development references')
     bench.add_argument('response_file')
     l10=sub.add_parser('l10-message',help='Experimental compositional clauses and scope')
@@ -64,6 +69,8 @@ def main():
     try:
         if args.command=='validate': result=validate()
         elif args.command=='bench-packet': result=bench_packet()
+        elif args.command=='bench-encoder': result=encoder_packet()
+        elif args.command=='bench-decoder': result=decoder_packet(json.loads(Path(args.encoder_file).read_text(encoding='utf-8')))
         elif args.command=='bench-score': result=bench_score_file(args.response_file)
         elif args.command=='l10-message':
             text=encode_l10(json.loads(args.text)) if args.direction=='encode' else args.text
