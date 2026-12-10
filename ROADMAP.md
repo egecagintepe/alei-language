@@ -20,7 +20,9 @@ Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXIC
 
 **L11 progress:** [open-development Alei-Bench protocol](research/L11_BENCH_PROTOCOL.md) implements 24 schema-guided interpretation cases, typed field and uncertainty scoring, a 17-case cross-model transmission cohort, answer-separated exports and [two scripted 12-turn dialogues](linguistics/corpus/l11-dialogues.jsonl). No independent model/human evaluation has been run. The public cases are not hidden gold.
 
-Next: extend productive noun phrases and complements, refine semantic selection and discourse reference, review candidate roots, and prepare custodian-held independent evaluation for naturalness and meaning preservation.
+**L12 progress:** [language depth](linguistics/grammar/L12_LANGUAGE_DEPTH.md) adds twelve experimental root candidates (26 across L9/L12), productive bounded noun phrases, postpositions and recursive ke complements, 22 literary/scientific/agent compositions and a provenance-separated 123-record development dataset. It does not adopt new language rules, train a model, or establish independent semantic validity.
+
+Next: unify L10/L12 grammar coverage, develop quantification and units, refine semantic selection and discourse reference, review candidate roots, and run independent evaluation for naturalness and meaning preservation.
 
 ## Verified baseline
 
@@ -31,7 +33,7 @@ Next: extend productive noun phrases and complements, refine semantic selection 
 | Concept inventory | 100 prioritized concepts: 61 officially represented, 21 proposed compounds, 10 proposed roots, **8 unresolved gaps** | Review proposals, collisions, intended meanings and usage before adoption |
 | Grammar gap register | 18 candidate gaps: **4 critical**, 9 high, 5 medium | Triage each against the actual standard; the register includes outdated or conflicting proposals |
 | Working code | Bounded standard parser, experimental opt-in L6 parser, read-only 101-example audit, reproducible open-development dataset export, learner practice, word-level phonology profile | Better diagnostics, evidence provenance, human validation, independent evaluation |
-| Automation | 174 deterministic tests passed in last verified L10 `main` CI | CI is software evidence, not proof of spoken Alei |
+| Automation | 187 deterministic tests passed in last verified L11 `main` CI | CI is software evidence, not proof of spoken Alei |
 | Specialist model | Research architecture for a future small (e.g. 4B) model | No trained Alei-specialist model, no justified training dataset or published model benchmark |
 
 Evidence: [v1.1 owner decisions](governance/decisions/README.md), [concept inventory](linguistics/lexicon/concept-priority.jsonl), [grammar gaps](linguistics/grammar/grammar-gap-register.jsonl), [L7 engineering plan](docs/ALEI_LANGUAGE_ENGINEERING_L7.md), [research roadmap](research/roadmap.md), [101-example source](data/example-sentences.jsonl). Counts here refer to records in those files, not to independently validated human vocabulary coverage.
