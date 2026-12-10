@@ -27,6 +27,9 @@ from .l14_expression import report as l14_expression
 from .l15_language import report as l15_language
 from .l15_science import report as l15_science
 from .l15_lexicon import audit as l15_lexicon
+from .l16_grammar import report as l16_message, inventory_report as l16_inventory
+from .l16_lexicon import audit as l16_lexicon, review as l16_review, inspect as l16_lookup
+from .l16_data import check_corpus as l16_corpus, dataset as l16_dataset
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
@@ -34,6 +37,15 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    civ=sub.add_parser('l16-message',help='Productive experimental civilization grammar')
+    civ.add_argument('text')
+    sub.add_parser('l16-inventory',help='Vocabulary and selected predicate frames')
+    sub.add_parser('l16-lexicon',help='Modern candidate registry audit')
+    sub.add_parser('l16-review',help='Owner decision queue; no adoption')
+    term=sub.add_parser('l16-lookup',help='Inspect canonical and experimental lexical provenance')
+    term.add_argument('text')
+    sub.add_parser('l16-corpus',help='Check L16 composition syntax and normalized AST stability')
+    sub.add_parser('l16-dataset',help='Combined open development corpus with provenance')
     l15=sub.add_parser('l15-message',help='Integrated experimental propositions and pragmatic expressions')
     l15.add_argument('text')
     sci15=sub.add_parser('l15-science',help='Exact scientific quantities with explicit unit symbols')
@@ -109,6 +121,13 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l16-message': result=l16_message(args.text)
+        elif args.command=='l16-inventory': result=l16_inventory()
+        elif args.command=='l16-lexicon': result=l16_lexicon()
+        elif args.command=='l16-review': result=l16_review()
+        elif args.command=='l16-lookup': result=l16_lookup(args.text)
+        elif args.command=='l16-corpus': result=l16_corpus()
+        elif args.command=='l16-dataset': result=l16_dataset()
         elif args.command=='l15-message': result=l15_language(args.text)
         elif args.command=='l15-science': result=l15_science(args.text,args.target)
         elif args.command=='l15-lexicon': result=l15_lexicon()

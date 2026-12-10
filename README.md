@@ -14,6 +14,16 @@ The language combines a productive, easy-to-learn grammatical root core with an 
 
 [Türkçe Tanıtım (README.tr.md)](README.tr.md) · [Start Here Guide](docs/start-here.md) · [Grammar Reference](docs/grammar.md) · [Standard Specification](standard/README.md) · [Interactive Docs Site Preview](docs/site/index.html)
 
+### Current research — Operation Civilization (L16)
+
+The experimental [L16 profile](linguistics/grammar/L16_CIVILIZATION.md) combines a 519-head nominal catalog, 74 quality forms, selected predicate frames, productive noun phrases, relative clauses, reported speech and transparent semantic descriptions. It includes 122 experimental root proposals and 377 open development records. The official working language remains v1.1.0; [v1.2 preparation](governance/proposals/L16_V1_2_RELEASE_PLAN.md) is not ratification, and independent language evaluation remains pending.
+
+```bash
+python -m alei_language.cli l16-inventory
+python -m alei_language.cli l16-message 'Mei da sileven tüvanan rö [ Sai da yelaren ñin ].'
+python -m alei_language.cli l16-review
+```
+
 ---
 
 ## 1. Quick Dialogue & Pronunciation
@@ -71,7 +81,7 @@ A: Ei, Mei yelen ke miraven sain. Süli vel!
 │                      Alei Analysis & AST Engine                       │
 │  - Typed SentenceAST (IR) with explicit ambiguity classification      │
 │  - Machine-readable verbal valency frames and voice checking          │
-│  - Deterministic 58-test verification suite                           │
+│  - Deterministic verification suite                                   │
 └───────────────────────────────────┬───────────────────────────────────┘
                                     │
                     ┌───────────────┴───────────────┐
