@@ -23,6 +23,7 @@ from .l13_discourse import inspect as discourse_inspect
 from .l13_data import coverage as l13_coverage, dataset as l13_dataset
 from .l14_lexicon import audit as l14_audit
 from .l14_quantity import quantity as l14_quantity, spoken_math as l14_spoken_math
+from .l14_expression import report as l14_expression
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
@@ -30,6 +31,8 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    e14=sub.add_parser('l14-expression',help='Experimental human states and modern predicates')
+    e14.add_argument('text')
     sub.add_parser('l14-lexicon',help='Audit modern vocabulary and previous proposals')
     q14=sub.add_parser('l14-quantity',help='Experimental spoken quantity and ordinal phrase')
     q14.add_argument('text')
@@ -97,6 +100,7 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l14-expression': result=l14_expression(args.text)
         elif args.command=='l14-lexicon': result=l14_audit()
         elif args.command=='l14-quantity': result=l14_quantity(args.text)
         elif args.command=='l14-math': result=l14_spoken_math(args.text)
