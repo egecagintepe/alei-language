@@ -125,7 +125,7 @@ def parse(tokens,depth=0,gap=False):
     if head=="jü":
         body,=_groups(tokens[1:],1)
         event=_ordinary(body,depth+1)
-        if event["kind"]!="verb" or event["subject"] is None or event["subject"].get("head")!="meina" or event["tense"]!="unmarked":
+        if depth!=0 or event["kind"]!="verb" or event["subject"] is None or event["subject"].get("head")!="meina" or event["tense"]!="unmarked":
             raise ValueError("Hortative requires an explicit we-subject and unmarked tense.")
         return {"kind":"hortative","event":event}
     if head=="jor":
@@ -203,7 +203,7 @@ def report(text):
     tree=parse(base.tokenize(body))
     if base.wh(tree): raise ValueError("Interrogative scope outside assertion.")
     written=render(tree)+"."
-    return {"profile":PROFILE,"speech_act":"assertion","tree":tree,"normalized_alei":written,
+    return {"profile":PROFILE,"speech_act":"hortative" if tree["kind"]=="hortative" else "assertion","tree":tree,"normalized_alei":written,
             "spoken_scope":written.replace("[",OPEN).replace("]",CLOSE),
             "owner_adopted":False,"truth_verified":False,"source_verified":False,
             "referents_resolved":False,"execution_authorized":False,"consent_verified":False,
