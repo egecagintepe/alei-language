@@ -30,7 +30,7 @@ All new Alei writing must clearly state whether each novel expression is atteste
 
 ### Gate 0 — Freeze trustworthy baseline (immediate)
 
-**Owner conversation:** Decide the spoken stress of **Alei**: regular penultimate /\u02c8a.lei\u032f/ vs a specific greeting exception /a\u02c8lei\u032f/ ([issue #11](https://github.com/egecagintepe/alei-language/issues/11)). The existing text contains conflicting evidence; do not silently decide.
+**Owner conversation:** Decide the spoken stress of **Alei**: regular penultimate /ˈa.lei̯/ vs a specific greeting exception /aˈlei̯/ ([issue #11](https://github.com/egecagintepe/alei-language/issues/11)). The existing text contains conflicting evidence; do not silently decide.
 
 **Engineering tasks:** Review source-to-grammar inconsistencies, label experimental examples clearly, verify normative versus proposal status, and inspect the 101 example annotations. The 101-example source and assistant-authored reviews must not be presented as an independent linguistic trial.
 
