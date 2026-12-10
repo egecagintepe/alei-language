@@ -11,10 +11,23 @@ from .surface_cost import surface_cost_report
 from .numerals import number_report
 from .l9_lexicon import candidate_report, inspect_candidate
 from .l9_profile import encode_message, profile_report
+from .l10_grammar import encode_message as encode_l10, report as report_l10
+from .l10_bench import development_report
+from .academy import curriculum, lesson, check_answer
 
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    l10=sub.add_parser('l10-message',help='Experimental compositional clauses and scope')
+    l10.add_argument('text')
+    l10.add_argument('--direction',choices=('encode','decode'),default='decode')
+    sub.add_parser('l10-bench',help='Open development syntax roundtrip checks, not independent evaluation')
+    academy=sub.add_parser('academy',help='Source-backed beginner lessons')
+    academy.add_argument('lesson_id',nargs='?')
+    academy.add_argument('--direction',choices=('tr-to-alei','alei-to-tr'),default='tr-to-alei')
+    academy.add_argument('--reveal',action='store_true')
+    academy.add_argument('--number',type=int)
+    academy.add_argument('--answer')
     candidates=sub.add_parser('l9-lexicon',help='Audit experimental vocabulary (not official lookup)')
     candidates.add_argument('form',nargs='?')
     profile=sub.add_parser('l9-message',help='Experimental bounded human-agent message profile')
@@ -45,6 +58,14 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l10-message': result=report_l10(encode_l10(json.loads(args.text))) if args.direction=='encode' else report_l10(args.text)
+        elif args.command=='l10-bench': result=development_report()
+        elif args.command=='academy':
+            if args.answer is not None or args.number is not None:
+                if args.lesson_id is None or args.number is None or args.answer is None:
+                    raise ValueError('Answer check requires lesson_id, --number and --answer.')
+                result=check_answer(args.lesson_id,args.number,args.answer,args.direction)
+            else: result=lesson(args.lesson_id,args.direction,args.reveal) if args.lesson_id else curriculum()
         elif args.command=='l9-lexicon': result=inspect_candidate(args.form) if args.form is not None else candidate_report()
         elif args.command=='l9-message': result=profile_report(encode_message(json.loads(args.text))) if args.direction=='encode' else profile_report(args.text)
         elif args.command=='number': result=number_report(args.text,direction=args.direction,version=args.version)
