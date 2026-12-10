@@ -6,12 +6,16 @@ from .audit import validate
 from .grammar import parse_clause, parse_sentence, parse_alei
 from .corpus_review import corpus_review_report
 from .learning import make_practice
+from .phonology import phonology_profile
 
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
     review=sub.add_parser('audit-examples',help='Read-only source-backed assistant review of the 101 attested examples')
     review.add_argument('--number',type=int,help='Select example 1–101')
+    phonology=sub.add_parser('phonology',help='Word-level vowel nuclei and predicted stress (not an IPA transcriber)')
+    phonology.add_argument('text')
+    phonology.add_argument('--version',choices=('1.0','1.1.0','current'),default='1.1.0')
     practice=sub.add_parser('practice',help='Source-backed Alei self-study exercises (not certification)')
     practice.add_argument('--count',type=int,default=5)
     practice.add_argument('--seed',type=int,default=0)
@@ -29,6 +33,7 @@ def main():
         if args.command=='validate': result=validate()
         elif args.command=='audit-examples': result=corpus_review_report(number=args.number)
         elif args.command=='practice': result=make_practice(count=args.count,seed=args.seed,direction=args.direction,reveal=args.reveal,include_contextual=args.include_contextual)
+        elif args.command=='phonology': result=phonology_profile(args.text,version=args.version)
         elif args.command=='parse-semantic': result=parse(args.text)
         elif args.command=='lookup': result=lookup(args.text,version=args.version)
         elif args.command=='analyze': result=analyze(args.text,version=args.version)
