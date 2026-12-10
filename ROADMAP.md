@@ -12,6 +12,10 @@ The AI-led workflow does not require the owner to already speak Alei or personal
 
 Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXICAL_PROPOSAL_TRIAGE.md); descriptive source-corpus cost report: `python -m alei_language.cli surface-cost`. Cost counts are not tokenizer efficiency or evidence of equivalent meaning.
 
+**L8 progress:** [grammar reconciliation and numeral/role tooling](docs/audits/L8_GRAMMAR_RECONCILIATION.md). All 18 historical grammar gaps have initial source comparisons (four existing-rule cases, two partial cases, twelve open investigations). The exact bounded numeral codec and semantic role fixes are software work, not new linguistic adoption. The first [human/agent scenario corpus](linguistics/corpus/l8-human-agent-scenarios.jsonl) supplies 16 development intentions, including unresolved entries.
+
+Next language-development batch: evaluate the five unresolved scenario intentions, compare candidate expressions for state vs event, precise reference and scope, and prepare collision-checked vocabulary candidates for astronomical and practical agent communication.
+
 ## Verified baseline
 
 | Area | Verified state | What remains |
