@@ -32,7 +32,7 @@ class L9VocabularyTests(unittest.TestCase):
     def test_unicode_distance_uses_standard_normalization(self):
         self.assertEqual(distance("İşar", "işar"), 0)
         self.assertEqual(distance("Işar", "işar"), 1)
-        self.assertEqual(distance("şevan", "şayel"), 3)
+        self.assertEqual(distance("şevan", "şayel"), 4)
 
 
 class L9MessageTests(unittest.TestCase):
