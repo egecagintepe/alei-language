@@ -173,10 +173,10 @@ def render(node):
     return base.render(node)
 
 def _speech_to_written(text):
-    words=re.findall(r"\[|\]|[^\s\[\]]+",text)
-    if not any(w in {OPEN,CLOSE} for w in words): return text
-    if any(w in {"[","]"} for w in words): raise ValueError("Do not mix scope notations.")
-    return " ".join("[" if w==OPEN else "]" if w==CLOSE else w for w in words)
+    pattern=r"(?<!\S)(hae|vau)(?=\s|[.?!,]|$)"
+    if not re.search(pattern,text): return text
+    if "[" in text or "]" in text: raise ValueError("Do not mix scope notations.")
+    return re.sub(pattern,lambda m:"[" if m[0]==OPEN else "]",text)
 
 def report(text):
     if not isinstance(text,str) or not 1<=len(text)<=4096:
@@ -191,15 +191,16 @@ def report(text):
     normalized=" ".join(normalize(raw).split())
     # Existing everyday, polar/content and imperative grammar remains usable.
     # Extended operators are assertions only until question/command scope is designed.
+    normalized=_speech_to_written(normalized)
     words=set(re.findall(r"[\wñŋş]+(?:-[\wñŋş]+)*",normalized))
-    extended=bool(words&(ALL_OPERATORS|{"el","mi","peli","nera"})) or bool(re.search(r"(?:^|\s)ne\s+\[",normalized))
+    extended=bool(words&((ALL_OPERATORS-{OPEN,CLOSE})|{"el","mi","peli","nera"})) or bool(re.search(r"(?:^|\s)ne\s+\[",normalized))
     if not extended:
         ordinary=base.report(normalized)
         written=ordinary["normalized_alei"]
         return {**ordinary,"profile":PROFILE,"spoken_scope":written.replace("[",OPEN).replace("]",CLOSE)}
     if not normalized.endswith("."):
         raise ValueError("Extended scope currently requires an assertion.")
-    body=_speech_to_written(normalized[:-1])
+    body=normalized[:-1]
     tree=parse(base.tokenize(body))
     if base.wh(tree): raise ValueError("Interrogative scope outside assertion.")
     written=render(tree)+"."
