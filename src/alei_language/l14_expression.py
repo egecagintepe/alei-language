@@ -6,7 +6,7 @@ No inference of consent, identity verification, or real-world truth.
 """
 from .lexicon import normalize
 from .l10_grammar import SUBJECTS, TENSE, ASPECT
-from .l12_grammar import QUALITIES
+from .l12_grammar import QUALITIES, EXPERIMENTAL as L12_EXPERIMENTAL
 from .l14_lexicon import read
 from .l9_lexicon import proposed_forms
 from .morphology import object_form
@@ -25,7 +25,7 @@ HEADS={
     "löşaren":set(SUBJECTS),
     "şevrimen":{"feydur","görvem","hedram","gördan","gevdur","gördur","döşem","dovam","hegor"},
 }
-EXPERIMENTAL=set(f for row in CANDIDATES.values() for f in row.values())|{"işar","şevrimen","döşem","dovam","hegor"}
+EXPERIMENTAL=set(f for row in CANDIDATES.values() for f in row.values())|L12_EXPERIMENTAL|{"işar"}
 
 def report(text):
     if not isinstance(text,str) or not 1<=len(text)<=1024:
