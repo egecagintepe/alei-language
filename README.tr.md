@@ -14,6 +14,16 @@ Dil, kolay öğrenilebilir 270 köklü üretken bir gramer omurgasını; kavraml
 
 [English README](README.md) · [Başlangıç Rehberi](docs/start-here.md) · [Gramer Kılavuzu](docs/grammar.md) · [Standart Belgesi](standard/README.md) · [Etkileşimli Dokümantasyon Önizlemesi](docs/site/index.html)
 
+### Güncel araştırma — Operation Civilization (L16)
+
+[Deneysel L16 profili](linguistics/grammar/L16_CIVILIZATION.md), 519 farklı isimsel gövdeyi, 74 sıfat biçimini, seçili fiil çerçevelerini, üretken isim öbeklerini, ilgi cümlelerini, dolaylı anlatımı ve açık-anlam tariflerini birleştirir. 122 deneysel kök önerisi ve 377 açık geliştirme kaydı içerir. Resmî çalışma dili v1.1.0 olarak korunmaktadır; [v1.2 hazırlığı](governance/proposals/L16_V1_2_RELEASE_PLAN.md) bir onay veya yayımlama kararı değildir. Bağımsız dil değerlendirmesi henüz yapılmamıştır.
+
+```bash
+python -m alei_language.cli l16-inventory
+python -m alei_language.cli l16-message 'Mei da sileven tüvanan rö [ Sai da yelaren ñin ].'
+python -m alei_language.cli l16-review
+```
+
 ---
 
 ## 1. Kısa Diyalog ve Telaffuz
