@@ -1,6 +1,6 @@
 import json,tempfile,unittest
 from pathlib import Path
-from alei_language import l19_bench as b,l19_transmission as t,l19_data as d,l19_language as l
+from alei_language import l19_bench as b,l19_transmission as t,l19_data as d,l19_language as l,l19_tokenizer as tok
 
 class IntelligenceTests(unittest.TestCase):
     @classmethod
@@ -23,6 +23,33 @@ class IntelligenceTests(unittest.TestCase):
         self.assertNotIn("gold",json.dumps(p))
         self.assertEqual(b.packet(self.rows,"tr")["case_count"],42)
         self.assertEqual(b.packet(self.rows,"en")["case_count"],42)
+    def test_reference_and_paired_channels(self):
+        self.assertEqual(b.packet(self.rows,"alei",paired_only=True)["case_count"],42)
+        p=b.reference_packet()
+        self.assertEqual(len(p["dictionary"]),884)
+        self.assertEqual(p["language_version"],"1.1.0")
+        self.assertEqual(len(p["reference_sha256"]),64)
+        self.assertNotIn("gold",p)
+        self.assertTrue(all("bench/" not in x["path"] for x in p["documents"]))
+        a=b.compare_channels(self.rows,{"alei":[],"tr":[],"en":[]})
+        self.assertEqual(len(a["case_ids"]),42)
+        self.assertTrue(all(v["totals"]["cases"]==42 for v in a["results"].values()))
+    def test_byte_bpe_roundtrip(self):
+        texts=["Mayena!","Mei saelen sain.","İl hae lüra da falen vau.","Mei saelen sain."]
+        rules=tok.train(texts,280)
+        self.assertEqual(rules,tok.train(texts,280))
+        for text in texts+["ñŋ İI 😀", ""]:
+            self.assertEqual(tok.decode(tok.encode(text,rules),rules),text)
+        with self.assertRaises(ValueError):tok.decode([9999],rules)
+        with self.assertRaises(ValueError):tok.train(texts,255)
+    def test_tokenizer_experiment(self):
+        a=tok.experiment(self.prepared,512)
+        self.assertEqual(a["aligned_train_records_per_language"],193)
+        self.assertEqual(a["aligned_validation_records_per_language"],47)
+        self.assertFalse(set(a["train_ids"])&set(a["validation_ids"]))
+        self.assertEqual(a["separate"]["alei"]["tokens"],271)
+        self.assertTrue(all(x["lossless_roundtrip"] and x["actual_vocab_size"]<=512 for x in a["separate"].values()))
+        self.assertFalse(a["neural_model_trained"])
     def test_missing_and_calibration(self):
         row=self.rows[0]
         result=b.score(self.rows,[{"id":row["id"],"fields":row["gold"],"confidence":0.9}])
