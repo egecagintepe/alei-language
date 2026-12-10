@@ -107,3 +107,21 @@ def retrieval_baseline(prepared=None):
         counts["exact_reference_matches"]+=result["translation"]==r["alei"]
     return {"method":"exact_reference_retrieval_on_public_group_disjoint_validation",
             "counts":dict(counts),"independent_evaluation":False}
+
+def custodian_overlap(external_rows,records=None):
+    """Detect exact public overlap without revealing private text or references."""
+    records=dataset()["records"] if records is None else records
+    public=defaultdict(set)
+    for r in records:
+        for k in text_keys(r):public[k].add(r["id"])
+    for r in cases():
+        for lang in LANG:
+            if isinstance(r.get(lang),str):public[(lang,key(r[lang]))].add(r["id"])
+    hits=[]
+    for row in external_rows:
+        matches={lang:sorted(public.get((lang,key(row[lang])),set())) for lang in LANG if isinstance(row.get(lang),str)}
+        matches={k:v for k,v in matches.items() if v}
+        if matches:hits.append({"external_case_id":row["id"],"public_matches":matches})
+    return {"method":"exact_normalized_surface_overlap_screen","external_cases":len(external_rows),
+            "overlap_count":len(hits),"matches":hits,"private_text_included":False,
+            "independence_verified":False,"semantic_overlap_excluded":False}
