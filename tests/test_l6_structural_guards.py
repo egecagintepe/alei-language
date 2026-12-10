@@ -67,6 +67,34 @@ class TestL6StructuralGuards(unittest.TestCase):
     def test_comparison_rejects_stray_nera(self):
         self.assertEqual(self.parse("Eli süli Mei nera.").status, "unsupported")
 
+    def test_relative_subject_has_required_embedded_object(self):
+        self.assertEqual(
+            self.parse("Lera ke sileven da avelen.").status,
+            "unsupported",
+        )
+
+    def test_relative_subject_rejects_spurious_object(self):
+        self.assertEqual(
+            self.parse("Lera ke şürelen tüvanan da avelen.").status,
+            "unsupported",
+        )
+
+    def test_relative_object_requires_a_transitive_embedded_verb(self):
+        self.assertEqual(
+            self.parse("Tüvan ke lera avelen fali.").status,
+            "unsupported",
+        )
+
+    def test_valid_relative_subject_and_object_stay_recognized(self):
+        self.assertEqual(
+            self.parse("Lera ke sileven tüvanan da avelen.").status,
+            "supported",
+        )
+        self.assertEqual(
+            self.parse("Tüvan ke lera sileven fali.").status,
+            "supported",
+        )
+
     def test_attested_en_ending_nominal_is_not_a_verb(self):
         # The v1.0 audit explicitly notes that Oren is an attested root
         # ending in -en; surface spelling cannot by itself license a verb.
