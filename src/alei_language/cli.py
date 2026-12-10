@@ -9,10 +9,17 @@ from .learning import make_practice
 from .phonology import phonology_profile
 from .surface_cost import surface_cost_report
 from .numerals import number_report
+from .l9_lexicon import candidate_report, inspect_candidate
+from .l9_profile import encode_message, profile_report
 
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    candidates=sub.add_parser('l9-lexicon',help='Audit experimental vocabulary (not official lookup)')
+    candidates.add_argument('form',nargs='?')
+    profile=sub.add_parser('l9-message',help='Experimental bounded human-agent message profile')
+    profile.add_argument('text',help='Alei message or JSON object in encode mode')
+    profile.add_argument('--direction',choices=('encode','decode'),default='decode')
     numbers=sub.add_parser('number',help='Exact numeral conversion within the supported v1.0 §4.10 subset')
     numbers.add_argument('text')
     numbers.add_argument('--direction',choices=('encode','decode'),default='encode')
@@ -38,6 +45,8 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l9-lexicon': result=inspect_candidate(args.form) if args.form is not None else candidate_report()
+        elif args.command=='l9-message': result=profile_report(encode_message(json.loads(args.text))) if args.direction=='encode' else profile_report(args.text)
         elif args.command=='number': result=number_report(args.text,direction=args.direction,version=args.version)
         elif args.command=='surface-cost': result=surface_cost_report()
         elif args.command=='audit-examples': result=corpus_review_report(number=args.number)
