@@ -17,6 +17,15 @@ SOCIAL={"alei!":"greeting","elai!":"thanks","lanei!":"acknowledgment",
 PROFILE="alei-l15-dev-1"
 
 
+def _check_modern_frame(c):
+    if c["verb"] in modern.FRAMES:
+        obj=c["object"]
+        if obj is None or obj["head"] not in modern.HEADS[c["verb"]]:
+            raise ValueError("Object outside selected modern semantic frame.")
+    if c["complement"] is not None:
+        _check_modern_frame(c["complement"])
+
+
 def _base(text):
     """Choose a bounded branch. Never silently treat a failed typed frame as valid."""
     if text in SOCIAL:
@@ -30,6 +39,7 @@ def _base(text):
             raise ValueError("Imperative requires omitted or second-person subject.")
         if clause["complement"] is not None:
             raise ValueError("Nested imperative complements not yet supported.")
+        _check_modern_frame(clause)
         return {"kind":"imperative","polite":polite,"clause":clause,
                 "addressee":"unspecified" if clause["subject"] is None else clause["subject"],
                 "normalized_alei":text}
@@ -43,15 +53,8 @@ def _base(text):
         return {"kind":"modern_expression","analysis":parsed,"normalized_alei":text}
     parsed=core.report(text)
     # Measurement has a deliberately stricter typed L14 interpretation.
-    def check(c):
-        if c["verb"] in modern.FRAMES:
-            obj=c["object"]
-            if obj is None or obj["head"] not in modern.HEADS[c["verb"]]:
-                raise ValueError("Object outside selected modern semantic frame.")
-        if c["complement"] is not None:
-            check(c["complement"])
     for key,c in parsed["message"].items():
-        if key!="kind": check(c)
+        if key!="kind": _check_modern_frame(c)
     return {"kind":"compositional","analysis":parsed,"normalized_alei":text}
 
 
