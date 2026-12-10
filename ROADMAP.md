@@ -4,6 +4,14 @@ _Last verified: 2026-12-10. This is a **working execution plan**, not a language
 
 Alei has two coordinated development streams: **the human language** (pronunciation, grammar, vocabulary, usage and literary expression) and **the software/research infrastructure** (versioned corpus, parsers, learning tools, evaluations and future models). Implementing a feature, passing CI, or merging a PR **never adopts a linguistic rule**. Adoption requires an explicit dated owner decision under [Governance](GOVERNANCE.md).
 
+## Research direction
+
+[Alei dual-audience research charter](research/DUAL_AUDIENCE_RESEARCH_CHARTER.md) defines the central question: can AI iteratively develop an accessible, economical human language that also supports precise machine and agent communication under predetermined criteria?
+
+The AI-led workflow does not require the owner to already speak Alei or personally perform every dialogue. Human participants are needed later for independent evidence of learnability and naturalness. The owner retains authority over changes to the official standard.
+
+Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXICAL_PROPOSAL_TRIAGE.md); descriptive source-corpus cost report: `python -m alei_language.cli surface-cost`. Cost counts are not tokenizer efficiency or evidence of equivalent meaning.
+
 ## Verified baseline
 
 | Area | Verified state | What remains |
