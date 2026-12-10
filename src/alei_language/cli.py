@@ -17,6 +17,10 @@ from .academy import curriculum, lesson, check_answer
 from .l12_lexicon import audit as l12_audit
 from .l12_grammar import encode as l12_encode, report as l12_report
 from .l12_data import dataset_report as l12_dataset
+from .l13_grammar import report as l13_report, encode as l13_encode
+from .l13_math import report as math_report
+from .l13_discourse import inspect as discourse_inspect
+from .l13_data import coverage as l13_coverage, dataset as l13_dataset
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
@@ -24,6 +28,15 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    sub.add_parser('l13-coverage',help='Targeted vocabulary triage')
+    sub.add_parser('l13-dataset',help='Open development corpus and duplicate surface audit')
+    unified=sub.add_parser('l13-message',help='Experimental combined grammar core')
+    unified.add_argument('text')
+    unified.add_argument('--direction',choices=('encode','decode'),default='decode')
+    mathematics=sub.add_parser('l13-math',help='Experimental exact symbolic arithmetic')
+    mathematics.add_argument('text')
+    discourse=sub.add_parser('l13-discourse',help='Inspect explicitly labelled multi-turn references')
+    discourse.add_argument('file')
     sub.add_parser('l12-lexicon',help='Audit experimental scientific and daily vocabulary')
     sub.add_parser('l12-dataset',help='Source-separated development data, not a training release')
     deep=sub.add_parser('l12-message',help='Experimental noun phrases, adjuncts and nested complements')
@@ -77,6 +90,11 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l13-coverage': result=l13_coverage()
+        elif args.command=='l13-dataset': result=l13_dataset()
+        elif args.command=='l13-message': result=l13_report(l13_encode(json.loads(args.text))) if args.direction=='encode' else l13_report(args.text)
+        elif args.command=='l13-math': result=math_report(args.text)
+        elif args.command=='l13-discourse': result=discourse_inspect(json.loads(Path(args.file).read_text(encoding='utf-8')))
         elif args.command=='l12-lexicon': result=l12_audit()
         elif args.command=='l12-dataset': result=l12_dataset()
         elif args.command=='l12-message': result=l12_report(l12_encode(json.loads(args.text))) if args.direction=='encode' else l12_report(args.text)

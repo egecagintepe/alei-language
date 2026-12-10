@@ -1,0 +1,26 @@
+{"concept":"electric_energy","intent_tr":"elektrik enerjisi","status":"reuse","form":"zürel","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"algorithm","intent_tr":"algoritma","status":"reuse","form":"şerin","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"evidence","intent_tr":"kanıt","status":"reuse","form":"sevim","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"memory_storage","intent_tr":"bellek depolama","status":"reuse","form":"mürav","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"software","intent_tr":"yazılım","status":"reuse","form":"sürel","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"authority","intent_tr":"yetki","status":"reuse","form":"lürem","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"network","intent_tr":"ağ","status":"reuse","form":"navel","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"contract","intent_tr":"sözleşme","status":"reuse","form":"venar","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"scientific_experiment","intent_tr":"deney","status":"reuse","form":"süvan","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"poetry","intent_tr":"şiir","status":"reuse","form":"mürem","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"astronomical_star","intent_tr":"yıldız","status":"candidate","form":"şevan","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"digital_file","intent_tr":"dijital dosya","status":"candidate","form":"ardım","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"probability","intent_tr":"olasılık","status":"candidate","form":"veyrim","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"physical_energy","intent_tr":"fiziksel enerji","status":"candidate","form":"dovam","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"force","intent_tr":"kuvvet","status":"candidate","form":"hegor","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"measurement","intent_tr":"ölçüm","status":"candidate","form":"şevrim","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"stone_tool","intent_tr":"taştan aygıt","status":"description","form":"len-di-liman","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"signal_device","intent_tr":"sinyal amaçlı aygıt","status":"description","form":"len-pe-nesar","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"red_flower","intent_tr":"tipik kırmızı çiçek","status":"description","form":"feral-li-reş","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"forest_plant","intent_tr":"ormanla ilişkili bitki","status":"description","form":"savel-ge-nasel","review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"electric_current","intent_tr":"elektrik akımı","status":"unresolved","form":null,"review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"voltage","intent_tr":"gerilim","status":"unresolved","form":null,"review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"resistance","intent_tr":"elektriksel direnç","status":"unresolved","form":null,"review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"exactly","intent_tr":"tam olarak (nicelik kapsamı)","status":"unresolved","form":null,"review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"before_deadline","intent_tr":"son teslim zamanından önce","status":"unresolved","form":null,"review":"project_ai_source_comparison","new_adoption":false}
+{"concept":"ordinal_rank","intent_tr":"sıra sayısı","status":"unresolved","form":null,"review":"project_ai_source_comparison","new_adoption":false}
