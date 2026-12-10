@@ -119,6 +119,12 @@ class StandardizationTests(unittest.TestCase):
         self.assertEqual(name_audit()["unresolved_collisions"],[])
         self.assertEqual(name_audit()["orthographic_issues"],{})
 
+    def test_spoken_question_and_case(self):
+        r=report("Sai yelen ke [ sileven tüvanan ] le?")
+        self.assertEqual(report(r["spoken_scope"])["tree"],r["tree"])
+        self.assertEqual(report("İl hae lüra da falen vau.")["tree"]["voice"],"passive")
+        with self.assertRaises(ValueError): report("Il hae lüra da falen vau.")
+
     def test_comparison_focus_and_hortative(self):
         r=report("Mei ri lem peli lavari Sai ri lem nera.")
         self.assertEqual(r["tree"]["quality"],"lavari")
