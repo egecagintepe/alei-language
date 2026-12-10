@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alei · Living Language</title>
+<link rel="stylesheet" href="style.css">
+<style>
+header { text-align:left; margin-top:2rem }
+header p { max-width:700px }
+.controls { display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.8rem 0 }
+.controls input[type=search] { flex:1;min-width:12rem;margin:0 }
+button,select { font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.5rem .8rem }
+button { cursor:pointer }
+button:hover,button:focus-visible,select:focus-visible { outline:2px solid var(--primary) }
+.word-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.65rem }
+.word { border:1px solid var(--border);border-radius:9px;padding:.8rem;background:var(--bg) }
+.word strong { font-size:1.2rem;color:var(--primary);display:block }
+.word small,.muted { color:var(--text-muted);font-size:.85rem }
+.word p { margin:.25rem 0 }
+.line { padding:.85rem .2rem;border-bottom:1px solid var(--border) }
+.line:last-child {border-bottom:0}
+.line .answer { margin-top:.45rem;color:var(--accent) }
+.line p { margin:.15rem 0 }
+nav a { color:var(--primary);margin-right:1rem }
+#lesson-select { max-width:100% }
+@media(max-width:550px){section{padding:1rem}.word-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<nav><a href="index.html">Alei ana sayfası</a><a href="#dictionary">Sözlük</a><a href="#academy">Academy</a></nav>
+<h1>Living Language</h1>
+<p>Alei'yi okuyarak, konuşma örnekleriyle ve kontrollü alıştırmalarla öğren. Resmî çalışma dili v1.1.0; L18 genişletmesi deneysel. İngilizce eski sözlük etiketleri ve AI üretimi çeviriler bağımsız olarak doğrulanmış değildir.</p>
+<p id="stats" aria-live="polite"></p>
+</header>
+<main>
+<section id="dictionary">
+<h2>Üç dilli sözlük</h2>
+<div class="controls">
+<label for="query">Ara</label><input id="query" class="search-input" type="search" placeholder="Mayena, anne, mother" autocomplete="off">
+<label for="lang">Dil</label><select id="lang"><option value="all">Tümü</option><option value="a">Alei</option><option value="t">Türkçe</option><option value="e">English</option></select>
+<label><input type="checkbox" id="proposals" checked> Deneysel adaylar</label>
+</div>
+<p id="result-count" aria-live="polite"></p>
+<div id="words" class="word-grid"></div>
+<button id="more" type="button" hidden>Daha fazla göster</button>
+</section>
+<section id="academy">
+<h2>Academy</h2>
+<div class="controls">
+<label for="lesson-select">Ders</label><select id="lesson-select"></select>
+<label for="direction">Yön</label><select id="direction"><option value="a-t">Alei → Türkçe</option><option value="t-a">Türkçe → Alei</option><option value="a-e">Alei → English</option><option value="e-a">English → Alei</option></select>
+</div>
+<div class="controls">
+<label><input id="practice" type="checkbox"> Alıştırma</label>
+<label><input id="reveal" type="checkbox"> Tüm cevapları göster</label>
+<button id="shuffle" type="button">8 karışık soru</button>
+</div>
+<p id="lesson-info" aria-live="polite"></p>
+<div id="lesson-lines"></div>
+<p class="muted">Örnekler dil öğrenme materyalidir; alternatif doğru ifadeler olabilir. Bu sayfa akıcılık veya yeterlilik sertifikası vermez. Kaynak derslerde İngilizce karşılık bulunmayabilir.</p>
+</section>
+<section>
+<h2>Telaffuz</h2>
+<p>28 harf; 8 ünlü <strong>a e ı i o ö u ü</strong>. ñ = /ɲ/, ŋ = /ŋ/, j = /ʒ/, y = /j/, ş = /ʃ/, r = /ɾ/. ai, ei, ae, au tek ünlü kayışı; diğer yan yana ünlüler ayrı çekirdeklerdir. Genel vurgu sondan ikinci hecededir. Alei selamının vurgusu hakkında açık inceleme vardır (#11).</p>
+<p>Bu rehber ses kaydı veya doğrulanmış tam IPA üretmez. Resmî yazımda i/ı, İ/I ve ñ/ŋ ayrımları korunur.</p>
+</section>
+</main>
+<noscript><p>Bu çevrimdışı sayfanın arama ve ders işlevleri JavaScript gerektirir.</p></noscript>
+<script src="living-data.js"></script>
+<script>
+"use strict";
+const d=window.ALEI_LIVING;
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
+const fold=s=>String(s||"").normalize("NFC").replaceAll("I","ı").replaceAll("İ","i").toLowerCase().replaceAll("ı","i").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replaceAll("_"," ").trim();
+const strict=s=>String(s||"").normalize("NFC").replaceAll("I","ı").replaceAll("İ","i").toLowerCase();
+let limit=48;
+function dictionary(reset=true){
+  if(reset)limit=48;
+  const q=fold($("query").value),exact=strict($("query").value.trim()),lang=$("lang").value;
+  const fields=lang==="all"?["a","t","e"]:[lang];
+  const rows=d.words.filter(w=>($("proposals").checked||w.s!=="proposal")&&fields.some(k=>fold(w[k]).includes(q)));
+  rows.sort((a,b)=>Number(strict(b.a)===exact)-Number(strict(a.a)===exact)||Number(b.s==="working_standard")-Number(a.s==="working_standard")||a.a.localeCompare(b.a,"tr"));
+  $("result-count").textContent=rows.length+" kayıt · "+Math.min(limit,rows.length)+" gösteriliyor";
+  $("words").replaceChildren();
+  for(const w of rows.slice(0,limit)){
+    const card=el("article",undefined,"word");
+    card.append(el("strong",w.a),el("p",w.t),el("p",w.e||"İngilizce etiket yok"),el("small",w.p+" · "+({proposal:"Deneysel",working_standard:"Çalışma standardı",compatibility:"Tarihsel/uyumluluk"}[w.s])));
+    $("words").append(card);
+  }
+  $("more").hidden=rows.length<=limit;
+}
+for(const id of ["query","lang","proposals"])$(id).addEventListener(id==="query"?"input":"change",()=>dictionary());
+$("more").addEventListener("click",()=>{limit+=48;dictionary(false)});
+const stages={foundation:"1 · Temel",vocabulary:"2 · Kelime",conversation:"3 · Konuşma",extended_reading:"4 · Okuma"};
+for(const [key,title] of Object.entries(stages)){
+  const group=el("optgroup");group.label=title;
+  for(const l of d.lessons.filter(x=>x.stage===key)){const o=el("option",l.title);o.value=l.id;group.append(o)}
+  $("lesson-select").append(group);
+}
+let quiz=null;
+function renderLesson(){
+  const l=d.lessons.find(x=>x.id===$("lesson-select").value);
+  const [from,to]=$("direction").value.split("-");
+  const pool=$("practice").checked&&l.practice.length?l.practice:l.examples;
+  let rows=(quiz||pool).filter(x=>x[from]!=null&&x[to]!=null);
+  $("lesson-info").textContent=l.title+" · "+(l.authority==="source_attested"?"Kaynak örnekleri":"Deneysel")+" · "+rows.length+" satır";
+  const target=$("lesson-lines");target.replaceChildren();
+  if(!rows.length){target.append(el("p","Bu ders için seçilen yönde kaynak çeviri yok. Türkçe yönünü seç."));return}
+  for(const [i,row] of rows.entries()){
+    const line=el("div",undefined,"line");
+    if(row.speaker)line.append(el("small","Konuşmacı "+row.speaker,"muted"));
+    line.append(el("p",(i+1)+". "+row[from]));
+    const answer=el("p",row[to],"answer");answer.hidden=!$("reveal").checked;
+    const button=el("button",answer.hidden?"Cevabı göster":"Cevabı gizle");button.type="button";
+    button.addEventListener("click",()=>{answer.hidden=!answer.hidden;button.textContent=answer.hidden?"Cevabı göster":"Cevabı gizle"});
+    line.append(button,answer);target.append(line);
+  }
+}
+for(const id of ["lesson-select","direction","practice"])$(id).addEventListener("change",()=>{quiz=null;renderLesson()});
+$("reveal").addEventListener("change",renderLesson);
+$("shuffle").addEventListener("click",()=>{
+ const l=d.lessons.find(x=>x.id===$("lesson-select").value), [from,to]=$("direction").value.split("-");
+ const pool=($("practice").checked&&l.practice.length?l.practice:l.examples).filter(x=>x[from]!=null&&x[to]!=null).slice();
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ quiz=pool.slice(0,8);$("reveal").checked=false;renderLesson();
+});
+$("stats").textContent=d.words.length+" sözlük satırı · "+d.lessons.length+" ders · Çevrimdışı veri paketi";
+dictionary();renderLesson();
+</script>
+</body>
+</html>
