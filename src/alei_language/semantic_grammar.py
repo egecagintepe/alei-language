@@ -549,19 +549,24 @@ def _parse_single_clause(raw: str, clean_text: str, punct: str, version: str) ->
                     )
                 elif not is_obj_rel:
                     required_object = {'Patient', 'Stimulus'} & set(embedded_frame.get('obligatory', []))
-                    if required_object:
-                        verb_index = rel_clause_tokens.index(embedded_verb)
-                        embedded_tail = rel_clause_tokens[verb_index + 1:]
-                        has_object = any(
-                            t.lower() in PRONOUNS_ACC or
-                            validate_token(t, version=version, mode='l6')[1] == 'nominal_object'
-                            for t in embedded_tail
+                    allowed_object = {'Patient', 'Stimulus'} & set(embedded_frame.get('roles', []))
+                    verb_index = rel_clause_tokens.index(embedded_verb)
+                    embedded_tail = rel_clause_tokens[verb_index + 1:]
+                    has_object = any(
+                        t.lower() in PRONOUNS_ACC or
+                        validate_token(t, version=version, mode='l6')[1] == 'nominal_object'
+                        for t in embedded_tail
+                    )
+                    if required_object and not has_object:
+                        ast.status = 'unsupported'
+                        ast.diagnostics.append(
+                            f"Embedded predicate '{embedded_verb}' has an unexpressed obligatory object role."
                         )
-                        if not has_object:
-                            ast.status = 'unsupported'
-                            ast.diagnostics.append(
-                                f"Embedded predicate '{embedded_verb}' has an unexpressed obligatory object role."
-                            )
+                    elif has_object and not allowed_object:
+                        ast.status = 'unsupported'
+                        ast.diagnostics.append(
+                            f"Embedded predicate '{embedded_verb}' cannot take the supplied object."
+                        )
 
             if matrix_rem_tokens:
                 tokens = tokens[:ke_idx] + matrix_rem_tokens
