@@ -108,6 +108,8 @@ def encode_message(message):
     if not isinstance(message, dict):
         raise ValueError("Expected message object.")
     kind = message.get("kind")
+    if not isinstance(kind, str):
+        raise ValueError("Expected a message kind.")
     if kind in ("assertion", "question"):
         _require_fields(message, ("kind", "clause"))
         return encode_clause(message["clause"]) + (" le?" if kind == "question" else ".")
@@ -151,7 +153,7 @@ def decode_message(text):
     return result
 
 
-def report(text):
+def report(text, bindings=None):
     message = decode_message(text)
     clauses = []
     for key, clause in message.items():
@@ -165,7 +167,18 @@ def report(text):
                         "negated": clause["negated"], "tense": clause["tense"],
                         "aspect": clause["aspect"], "word_order": clause["order"],
                         "experimental_vocabulary": sorted({clause["verb"], clause["object"]} & EXPERIMENTAL)})
+    # External context labels are annotations, not facts inferred from Alei.
+    slots = {f"{entry['slot']}.{role}" for entry in clauses for role in entry["roles"]}
+    if bindings is None:
+        bindings = {}
+    if not isinstance(bindings, dict) or not set(bindings) <= slots:
+        raise ValueError("Bindings must name existing clause/role slots.")
+    for value in bindings.values():
+        if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}", value):
+            raise ValueError("Context identifiers must be bounded opaque ASCII labels.")
     return {"profile": PROFILE, "message": message, "normalized_alei": encode_message(message),
             "clauses": clauses, "owner_adopted": False, "execution_authorized": False,
+            "external_reference_labels": dict(bindings),
+            "unbound_role_slots": sorted(slots - set(bindings)),
             "referents_resolved": False, "truth_verified": False,
             "independent_semantic_validation": False}
