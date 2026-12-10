@@ -30,6 +30,11 @@ from .l15_lexicon import audit as l15_lexicon
 from .l16_grammar import report as l16_message, inventory_report as l16_inventory
 from .l16_lexicon import audit as l16_lexicon, review as l16_review, inspect as l16_lookup
 from .l16_data import check_corpus as l16_corpus, dataset as l16_dataset
+from .l17_scope import report as l17_scope
+from .l17_numbers import report as l17_number
+from .l17_science import report as l17_science, equation as l17_equation
+from .l17_discourse import inspect as l17_discourse
+from .l17_review import report as l17_review
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
@@ -37,6 +42,22 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    s17=sub.add_parser('l17-message',help='Experimental spoken scope and unified clause extensions')
+    s17.add_argument('text')
+    n17=sub.add_parser('l17-number',help='Exact large numbers and opaque digit IDs')
+    n17.add_argument('text')
+    n17.add_argument('--direction',choices=('encode','decode'),default='decode')
+    n17.add_argument('--kind',choices=('number','identifier'),default='number')
+    u17=sub.add_parser('l17-science',help='Proposed spoken units and exact conversions')
+    u17.add_argument('text')
+    u17.add_argument('--to',dest='target')
+    e17=sub.add_parser('l17-equation',help='Dimension-checked explicit equations')
+    e17.add_argument('name')
+    e17.add_argument('left')
+    e17.add_argument('right')
+    d17=sub.add_parser('l17-discourse',help='Inspect caller-supplied earlier-turn links')
+    d17.add_argument('file')
+    sub.add_parser('l17-review',help='Full root and historical gap proposal review')
     civ=sub.add_parser('l16-message',help='Productive experimental civilization grammar')
     civ.add_argument('text')
     sub.add_parser('l16-inventory',help='Vocabulary and selected predicate frames')
@@ -121,6 +142,12 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l17-message': result=l17_scope(args.text)
+        elif args.command=='l17-number': result=l17_number(args.text,args.direction,args.kind)
+        elif args.command=='l17-science': result=l17_science(args.text,args.target)
+        elif args.command=='l17-equation': result=l17_equation(args.name,args.left,args.right)
+        elif args.command=='l17-discourse': result=l17_discourse(json.loads(Path(args.file).read_text(encoding='utf-8')))
+        elif args.command=='l17-review': result=l17_review()
         elif args.command=='l16-message': result=l16_message(args.text)
         elif args.command=='l16-inventory': result=l16_inventory()
         elif args.command=='l16-lexicon': result=l16_lexicon()
