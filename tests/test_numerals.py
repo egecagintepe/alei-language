@@ -23,7 +23,7 @@ class NumeralTests(unittest.TestCase):
         for value in ("0.00", "1.050", "9999.9999", "123.0040"):
             self.assertEqual(decode_number(encode_number(value)), value)
         self.assertEqual(encode_number("1,50"), "ena pada lume zui")
-        self.assertEqual(decode_number("ENA  PADA LUME ZUI"), "1.50")
+        self.assertEqual(decode_number("ENA  PADA LUME ZUİ"), "1.50")
 
     def test_reject_unsupported_numeric_inputs(self):
         for value in ("", "-1", "+2", "01", "10000", "1e3", "1.", ".5",
@@ -34,7 +34,7 @@ class NumeralTests(unittest.TestCase):
     def test_reject_unsupported_word_sequences(self):
         for value in ("", "pada ena", "ena pada", "ena pada des", "zui des",
                       "des des", "davi teli", "des hade", "ena des", "mora",
-                      "ena pada ena pada ena", "zui ena", "mavi mavi"):
+                      "ena pada ena pada ena", "zui ena", "mavi mavi", "ZUI"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 decode_number(value)
 
