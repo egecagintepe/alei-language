@@ -15,4 +15,7 @@ jobs:
       - run: python scripts/derive_v11.py --check
       - run: python scripts/validate_skills.py
       - run: python scripts/smoke_examples.py
+      - run: python scripts/build_sentence_audit.py --check
+      - run: python scripts/export_alei_dataset.py --output /tmp/alei-open-development.jsonl
+      - run: python scripts/export_alei_dataset.py --output /tmp/alei-open-development.jsonl --check
       - run: python -m unittest discover -s tests -v
