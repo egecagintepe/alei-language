@@ -6,6 +6,8 @@ No canonical update, world-state inference, or execution authorization.
 """
 from collections import defaultdict
 from functools import lru_cache
+from contextvars import ContextVar
+from contextlib import contextmanager
 import json
 import re
 
@@ -80,6 +82,38 @@ for row in inventories()[3]:
         RESTRICTED["şevrimen"].add(normalize(row["form"]))
 
 
+# Explicit, task-local lexical extension. Defaults and older profiles are
+# unchanged; no global mutation or canonical registry changes.
+_ACTIVE_LEXICON=ContextVar("alei_active_lexicon",default=None)
+
+@contextmanager
+def lexical_extension(nouns,qualities,frames,experiments):
+    token=_ACTIVE_LEXICON.set((frozenset(NOUNS)|frozenset(nouns),
+                               frozenset(QUALITIES)|frozenset(qualities),
+                               {**FRAMES,**frames},
+                               frozenset(EXPERIMENTS)|frozenset(experiments)))
+    try:
+        yield
+    finally:
+        _ACTIVE_LEXICON.reset(token)
+
+def active_nouns():
+    state=_ACTIVE_LEXICON.get()
+    return frozenset(NOUNS) if state is None else state[0]
+
+def active_qualities():
+    state=_ACTIVE_LEXICON.get()
+    return QUALITIES if state is None else state[1]
+
+def active_frames():
+    state=_ACTIVE_LEXICON.get()
+    return FRAMES if state is None else state[2]
+
+def active_experiments():
+    state=_ACTIVE_LEXICON.get()
+    return EXPERIMENTS if state is None else state[3]
+
+
 def bounded(depth):
     if depth > MAX_DEPTH:
         raise ValueError("Nesting limit exceeded.")
@@ -103,10 +137,13 @@ def tokenize(text):
     return stack[0]
 
 
-@lru_cache(maxsize=1)
 def head_forms():
+    return _head_forms(active_nouns())
+
+@lru_cache(maxsize=4)
+def _head_forms(nouns):
     maps={"plain":defaultdict(list),"object":defaultdict(list)}
-    for head in sorted(set(NOUNS)|WH_HEADS):
+    for head in sorted(set(nouns)|WH_HEADS):
         for many in (False,True):
             if many and head in PRONOUNS|WH_HEADS: continue
             surface=plural(head) if many else head
@@ -182,7 +219,7 @@ def np(tokens,case="plain",depth=0,gap=False):
         quantity={"kind":quant or "cardinal","count":count}
     elif quant:
         raise ValueError("Missing explicit count.")
-    if len(prefix)>3 or any(q not in QUALITIES for q in prefix):
+    if len(prefix)>3 or any(q not in active_qualities() for q in prefix):
         raise ValueError("Unsupported noun modifiers.")
     if selector and quantity is not None:
         raise ValueError("Which and explicit count cannot share a phrase in this profile.")
@@ -265,12 +302,12 @@ def leaf(tokens,depth,allow_missing,gap):
     if tokens and isinstance(tokens[-1],str) and tokens[-1] in WH_ADVERBS:
         interrogative=tokens[-1]; tokens=tokens[:-1]
     for index,pred in enumerate(tokens):
-        if not isinstance(pred,str) or pred not in FRAMES: continue
+        if not isinstance(pred,str) or pred not in active_frames(): continue
         try:
             prefix,(negative,tense,aspect)=peel(tokens[:index])
         except ValueError:
             continue
-        subject_role,object_role=FRAMES[pred]
+        subject_role,object_role=active_frames()[pred]
         tail=tokens[index+1:]
         comp=None; options=[]
         if tail and tail[0]=="ke":
@@ -315,7 +352,7 @@ def leaf(tokens,depth,allow_missing,gap):
                 while tail and isinstance(tail[0],str) and tail[0] in MARKER_WORDS: group.append(tail.pop(0))
                 negative,tense,aspect=markers(group)
                 if aspect!="unmarked" or not tail: continue
-                if len(tail)==1 and isinstance(tail[0],str) and tail[0] in QUALITIES:
+                if len(tail)==1 and isinstance(tail[0],str) and tail[0] in active_qualities():
                     predicate={"kind":"quality","word":tail[0]}
                 elif tail==["vena"]:
                     predicate={"kind":"location_question"}
@@ -423,7 +460,7 @@ def _tree_summary(tree):
         elif kind=="state": roles[path+".StateHolder"]=node["subject"]
         for key,v in node.items(): walk(v,path+"."+key)
     walk(tree,"clause")
-    return {"experimental_words":sorted(used&EXPERIMENTS),"unexpressed_arguments":missing,"explicit_roles":roles}
+    return {"experimental_words":sorted(used&active_experiments()),"unexpressed_arguments":missing,"explicit_roles":roles}
 
 
 def report(text):

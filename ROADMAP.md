@@ -32,10 +32,12 @@ Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXIC
 
 **L17 progress — Operation Standardization:** [integrated scope and science profile](linguistics/grammar/L17_STANDARDIZATION.md), 122-root proposal review, 18-gap reconciliation, audible grouping, logical and voice operators, restored comparisons/focus, large exact numerals, spoken unit proposals, explicit discourse links, 36 controlled examples and 413 development records. [v1.2 working draft](governance/proposals/L17_V1_2_STANDARD_DRAFT.md) and [listening protocol](research/L17_LISTENING_PROTOCOL.md) are unratified; external review and owner decisions remain open.
 
+**L18 progress — Operation Living Language:** [120 everyday candidates and living grammar](linguistics/grammar/L18_LIVING_LANGUAGE.md), 512 total roots across official and proposed inventories, 884 dictionary rows, 274 authored records plus 360 controlled variants, 1047 combined development records, [36-lesson Academy](docs/learners/L18_LIVING_LANGUAGE_GUIDE.md) and [offline web reader](docs/site/living.html). [120 new root proposals](governance/proposals/l18-vocabulary-addendum.jsonl) remain unratified. Independent learner/listening trials are not yet run.
+
 ## Consolidated operations ahead
 
 1. **Operation Standardization (development delivered):** L17 prototypes and v1.2 draft prepared. Remaining independent sound/meaning adjudication, finer spatial/temporal syntax, full embedding and explicit adoption gates are carried into the next operation; no release without owner decisions.
-2. **Operation Living Language:** broader daily-life coverage, literature, productive conversation, Academy course material, larger reviewed corpus and actual human comprehension/learning pilot.
+2. **Operation Living Language (development delivered):** daily-life coverage, literature, Academy, trilingual dictionary, offline reader and provenance-separated corpus delivered. Actual independent human comprehension/listening pilot remains pending.
 3. **Operation Intelligence:** independent cross-model communication and meaning-matched baselines, private evaluation preparation, efficiency and uncertainty measurement, then specialist-model training only if data and validation gates are met.
 
 ## Verified baseline
@@ -47,7 +49,7 @@ Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXIC
 | Concept inventory | 100 prioritized concepts: 61 officially represented, 21 proposed compounds, 10 proposed roots, **8 unresolved gaps** | Review proposals, collisions, intended meanings and usage before adoption |
 | Grammar gap register | 18 candidate gaps: **4 critical**, 9 high, 5 medium | Triage each against the actual standard; the register includes outdated or conflicting proposals |
 | Working code | Bounded standard parser, experimental opt-in L6 parser, read-only 101-example audit, reproducible open-development dataset export, learner practice, word-level phonology profile | Better diagnostics, evidence provenance, human validation, independent evaluation |
-| Automation | 242 deterministic tests passed in last verified L16 `main` CI | CI is software evidence, not proof of spoken Alei |
+| Automation | 257 deterministic tests passed in last verified L17 `main` CI | CI is software evidence, not proof of spoken Alei |
 | Specialist model | Research architecture for a future small (e.g. 4B) model | No trained Alei-specialist model, no justified training dataset or published model benchmark |
 
 Evidence: [v1.1 owner decisions](governance/decisions/README.md), [concept inventory](linguistics/lexicon/concept-priority.jsonl), [grammar gaps](linguistics/grammar/grammar-gap-register.jsonl), [L7 engineering plan](docs/ALEI_LANGUAGE_ENGINEERING_L7.md), [research roadmap](research/roadmap.md), [101-example source](data/example-sentences.jsonl). Counts here refer to records in those files, not to independently validated human vocabulary coverage.

@@ -36,6 +36,9 @@ from .l17_science import report as l17_science, equation as l17_equation
 from .l17_discourse import inspect as l17_discourse
 from .l17_review import report as l17_review
 from .l17_data import check as l17_corpus, dataset as l17_dataset
+from .l18_lexicon import message as l18_message, audit as l18_lexicon, search as l18_dictionary, pronunciation as l18_pronunciation
+from .l18_data import check as l18_corpus, dataset as l18_dataset
+from .l18_academy import curriculum as l18_academy, lesson as l18_lesson, quiz as l18_quiz, check as l18_check
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
@@ -43,6 +46,33 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    l18=sub.add_parser('l18-message',help='Living Language extended grammar')
+    l18.add_argument('text')
+    sub.add_parser('l18-lexicon',help='Audit everyday vocabulary proposals')
+    dict18=sub.add_parser('l18-dictionary',help='Search Alei, Turkish and English labels')
+    dict18.add_argument('query')
+    dict18.add_argument('--language',choices=('all','alei','tr','en'),default='all')
+    dict18.add_argument('--official-only',action='store_true')
+    dict18.add_argument('--limit',type=int,default=30)
+    pron18=sub.add_parser('l18-pronunciation',help='Predicted written vowel nuclei and stress')
+    pron18.add_argument('word')
+    sub.add_parser('l18-corpus',help='Validate living compositions and controlled exercises')
+    sub.add_parser('l18-dataset',help='Combined open development corpus')
+    sub.add_parser('l18-academy',help='Progressive 36-lesson curriculum')
+    lesson18=sub.add_parser('l18-lesson',help='Read learning material')
+    lesson18.add_argument('lesson')
+    lesson18.add_argument('--direction',default='tr-to-alei')
+    lesson18.add_argument('--reveal',action='store_true')
+    quiz18=sub.add_parser('l18-quiz',help='Create a seeded quiz without answers')
+    quiz18.add_argument('lesson')
+    quiz18.add_argument('--direction',default='tr-to-alei')
+    quiz18.add_argument('--count',type=int,default=8)
+    quiz18.add_argument('--seed',type=int,default=0)
+    check18=sub.add_parser('l18-check',help='Compare answer with reference, not semantic grading')
+    check18.add_argument('lesson')
+    check18.add_argument('question')
+    check18.add_argument('answer')
+    check18.add_argument('--direction',default='tr-to-alei')
     s17=sub.add_parser('l17-message',help='Experimental spoken scope and unified clause extensions')
     s17.add_argument('text')
     n17=sub.add_parser('l17-number',help='Exact large numbers and opaque digit IDs')
@@ -145,6 +175,16 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l18-message': result=l18_message(args.text)
+        elif args.command=='l18-lexicon': result=l18_lexicon()
+        elif args.command=='l18-dictionary': result=l18_dictionary(args.query,args.language,not args.official_only,args.limit)
+        elif args.command=='l18-pronunciation': result=l18_pronunciation(args.word)
+        elif args.command=='l18-corpus': result=l18_corpus()
+        elif args.command=='l18-dataset': result=l18_dataset()
+        elif args.command=='l18-academy': result=l18_academy()
+        elif args.command=='l18-lesson': result=l18_lesson(args.lesson,args.direction,args.reveal)
+        elif args.command=='l18-quiz': result=l18_quiz(args.lesson,args.direction,args.count,args.seed)
+        elif args.command=='l18-check': result=l18_check(args.lesson,args.question,args.answer,args.direction)
         elif args.command=='l17-message': result=l17_scope(args.text)
         elif args.command=='l17-number': result=l17_number(args.text,args.direction,args.kind)
         elif args.command=='l17-science': result=l17_science(args.text,args.target)

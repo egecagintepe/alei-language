@@ -14,21 +14,24 @@ The language combines a productive, easy-to-learn grammatical root core with an 
 
 [Türkçe Tanıtım (README.tr.md)](README.tr.md) · [Start Here Guide](docs/start-here.md) · [Grammar Reference](docs/grammar.md) · [Standard Specification](standard/README.md) · [Interactive Docs Site Preview](docs/site/index.html)
 
-### Current research — Operation Civilization (L16)
+### Current research — Operation Living Language (L18)
 
-The experimental [L16 profile](linguistics/grammar/L16_CIVILIZATION.md) combines a 519-head nominal catalog, 74 quality forms, selected predicate frames, productive noun phrases, relative clauses, reported speech and transparent semantic descriptions. It includes 122 experimental root proposals and 377 open development records. The official working language remains v1.1.0; [v1.2 preparation](governance/proposals/L16_V1_2_RELEASE_PLAN.md) is not ratification, and independent language evaluation remains pending.
+The [L18 research profile](linguistics/grammar/L18_LIVING_LANGUAGE.md) adds 120 everyday root proposals, bringing the combined inventory to 512 roots (270 official working roots and 242 experimental candidates), a searchable 884-row Alei–Turkish–English dictionary, 36 lessons and 1,047 public development records. The new 634 records comprise 274 AI-authored contexts/text lines and 360 controlled exercises. See the [offline reader](docs/site/living.html) and [learner guide](docs/learners/L18_LIVING_LANGUAGE_GUIDE.md). Clone the repository and open `docs/site/living.html` locally; no service is required.
+
+The [L17 standardization draft](governance/proposals/L17_V1_2_STANDARD_DRAFT.md) is unratified; the official working language remains v1.1.0. Independent human and model validation are pending.
 
 ```bash
-python -m alei_language.cli l16-inventory
-python -m alei_language.cli l16-message 'Mei da sileven tüvanan rö [ Sai da yelaren ñin ].'
-python -m alei_language.cli l16-review
+python -m alei_language.cli l18-dictionary mother --language en
+python -m alei_language.cli l18-message 'Mei da liren mei ri mayenan.'
+python -m alei_language.cli l18-academy
+python -m alei_language.cli l18-lesson text-story --reveal
 ```
 
 ---
 
 ## 1. Quick Dialogue & Pronunciation
 
-Here is a typical everyday conversation in verified Alei v1.1.0:
+Here is a source-based everyday conversation using Alei v1.1.0 forms (not independently speaker-validated):
 
 ```text
 A: Alei! Sai süli le?
