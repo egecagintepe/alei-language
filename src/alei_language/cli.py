@@ -35,6 +35,7 @@ from .l17_numbers import report as l17_number
 from .l17_science import report as l17_science, equation as l17_equation
 from .l17_discourse import inspect as l17_discourse
 from .l17_review import report as l17_review
+from .l17_data import check as l17_corpus, dataset as l17_dataset
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
@@ -58,6 +59,8 @@ def main():
     d17=sub.add_parser('l17-discourse',help='Inspect caller-supplied earlier-turn links')
     d17.add_argument('file')
     sub.add_parser('l17-review',help='Full root and historical gap proposal review')
+    sub.add_parser('l17-corpus',help='Check written and spoken minimal pairs')
+    sub.add_parser('l17-dataset',help='Combined open-development export')
     civ=sub.add_parser('l16-message',help='Productive experimental civilization grammar')
     civ.add_argument('text')
     sub.add_parser('l16-inventory',help='Vocabulary and selected predicate frames')
@@ -148,6 +151,8 @@ def main():
         elif args.command=='l17-equation': result=l17_equation(args.name,args.left,args.right)
         elif args.command=='l17-discourse': result=l17_discourse(json.loads(Path(args.file).read_text(encoding='utf-8')))
         elif args.command=='l17-review': result=l17_review()
+        elif args.command=='l17-corpus': result=l17_corpus()
+        elif args.command=='l17-dataset': result=l17_dataset()
         elif args.command=='l16-message': result=l16_message(args.text)
         elif args.command=='l16-inventory': result=l16_inventory()
         elif args.command=='l16-lexicon': result=l16_lexicon()
