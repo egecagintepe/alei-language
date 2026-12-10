@@ -1,7 +1,82 @@
-# Roadmap
+# Alei — Human Language & Engineering Roadmap
 
-1. Review and integrate the owner-adopted Alei v1.1.0 overlay; the historical transcript remains unavailable and Miravar/Mivavar agent-noun status remains open.
-2. Audit all 101 example sentences with human review.
-3. Expand type-range coverage and test semantic roles.
-4. Evaluate skills with independent models and people.
-5. Record the owner-adopted Alei name and preserve the historical naming discussion.
+_Last verified: 2026-12-10. This is a **working execution plan**, not a language-standard amendment._
+
+Alei has two coordinated development streams: **the human language** (pronunciation, grammar, vocabulary, usage and literary expression) and **the software/research infrastructure** (versioned corpus, parsers, learning tools, evaluations and future models). Implementing a feature, passing CI, or merging a PR **never adopts a linguistic rule**. Adoption requires an explicit dated owner decision under [Governance](GOVERNANCE.md).
+
+## Verified baseline
+
+| Area | Verified state | What remains |
+| --- | --- | --- |
+| Official language standard | Immutable v1.0 standard; owner-ratified v1.1.0 name **Alei**, preferred **Mirav/Miraven** (AD-2026-001/002) | No owner-ratified L6 language version |
+| Roots and examples | 270 pinned v1.0 roots, 101 source-attested example sentences | Source data is not independent human validation |
+| Concept inventory | 100 prioritized concepts: 61 officially represented, 21 proposed compounds, 10 proposed roots, **8 unresolved gaps** | Review proposals, collisions, intended meanings and usage before adoption |
+| Grammar gap register | 18 candidate gaps: **4 critical**, 9 high, 5 medium | Triage each against the actual standard; the register includes outdated or conflicting proposals |
+| Working code | Bounded standard parser, experimental opt-in L6 parser, read-only 101-example audit, reproducible open-development dataset export, learner practice, word-level phonology profile | Better diagnostics, evidence provenance, human validation, independent evaluation |
+| Automation | 134 deterministic tests passed in last verified `main` CI | CI is software evidence, not proof of spoken Alei |
+| Specialist model | Research architecture for a future small (e.g. 4B) model | No trained Alei-specialist model, no justified training dataset or published model benchmark |
+
+Evidence: [v1.1 owner decisions](governance/decisions/README.md), [concept inventory](linguistics/lexicon/concept-priority.jsonl), [grammar gaps](linguistics/grammar/grammar-gap-register.jsonl), [L7 engineering plan](docs/ALEI_LANGUAGE_ENGINEERING_L7.md), [research roadmap](research/roadmap.md), [101-example source](data/example-sentences.jsonl). Counts here refer to records in those files, not to independently validated human vocabulary coverage.
+
+## Operating model: two tracks, one source of truth
+
+**Track H — Human language:** We converse in real Alei, write everyday and literary material, try translations, identify communication failures, weigh alternatives, and refine the *proposed* grammar and lexicon. A named human owner makes the final normative decision, recorded by version.
+
+**Track E — Engineering:** Maintain tools and tests, inspect corpus evidence, detect contradictions, keep proposed structures isolated, build learning materials from ratified material, and prepare reproducible research. Engineering can proceed without waiting for owner decisions, as long as it does not change canon.
+
+All new Alei writing must clearly state whether each novel expression is attested, candidate-derived, experimental, or unresolved. An AI's confidence, a passing parse or a successful translation is not adoption evidence.
+
+## Execution gates
+
+### Gate 0 — Freeze trustworthy baseline (immediate)
+
+**Owner conversation:** Decide the spoken stress of **Alei**: regular penultimate /\u02c8a.lei\u032f/ vs a specific greeting exception /a\u02c8lei\u032f/ ([issue #11](https://github.com/egecagintepe/alei-language/issues/11)). The existing text contains conflicting evidence; do not silently decide.
+
+**Engineering tasks:** Review source-to-grammar inconsistencies, label experimental examples clearly, verify normative versus proposal status, and inspect the 101 example annotations. The 101-example source and assistant-authored reviews must not be presented as an independent linguistic trial.
+
+**Exit evidence:** Source-backed discrepancy register; no unintended standard edits; reproducible tests and audit report.
+
+### Gate 1 — Establish practical conversation (highest language priority)
+
+**Owner conversation:** Use a constrained dialogue in Alei (greeting, meeting, needs, help, location, plans, feelings). Mark the exact points where meaning cannot be expressed, where wording sounds unnatural, or where multiple interpretations collide.
+
+**Engineering tasks:** Make a prioritized gap inventory from actual dialogue attempts; build source-cited learning aids and diagnostics. Preserve the original sentences alongside user-suggested alternatives. Reuse existing [concept inventory](linguistics/lexicon/concept-priority.jsonl).
+
+**Initial lexical targets:** Eight unresolved concepts in the 100-entry inventory include crossing, star, epistemic doubt, affective clash, politeness register, middle/getting lost, counterfactual would, and poetic vocative. These are **needs**, not adopted words. The 10 proposed roots and 21 proposed compounds are **not** canonical merely because they appear in a dataset.
+
+**Exit evidence:** A small independently reviewed dialogue set with explicit gaps and revision history; no fabricated “fluent” speaker claims.
+
+### Gate 2 — Review difficult grammar before expanding it
+
+**Owner conversation:** Compare alternate expressions for state vs. event, direct/transitive vs. passive/middle, reference and zero-anaphora, conditional/concessive/counterfactual, relative clauses, quantifier scope, and imperative/hortative use.
+
+**Engineering tasks:** Reconcile the 18-gap register with existing v1.0/v1.1.0 rules. Present the soundness, naturalness, backwards-compatibility and collision implications for each candidate; include positive and negative minimal pairs. Do not assume all four “critical” gaps still require a new morpheme: for example, the v1.0 standard already mentions certain pronoun-dropping contexts.
+
+**Exit evidence:** An owner-readable decision packet for each proposed rule: alternatives, examples, failure cases, version impact, and an explicit choice to adopt/defer/reject. Unchosen options remain experimental.
+
+### Gate 3 — A real learner and literary pilot
+
+**Owner conversation:** Read aloud or review permitted Alei texts, test emotional nuance, compare Turkish glosses, and assess intelligibility with real people who consent to participate.
+
+**Engineering tasks:** Separate independent reviewers from authors and AI-generated examples; measure comprehension and grammar error rates with an agreed protocol. Expand exercises gradually using audited material. No invented CEFR levels, fluency scores, or “human-validated” labels.
+
+**Exit evidence:** Traceable pilot protocol and results, an updated beginner curriculum, and independently reviewed examples.
+
+### Gate 4 — Robust AI translation, research and optional local model
+
+**Owner conversation:** Define intended uses: daily conversation, novels/poetry, tutor, translator, or small local Alei speaker. Prioritize human language quality over a programming language.
+
+**Engineering tasks:** Versioned datasets with source rights and leakage tracking; held-out evaluations created separately from development data; independent model/human comparisons; model-assisted tutoring with grounding and abstention. Consider a 4B/LoRA system **only** after sufficient high-quality data and baselines are available.
+
+**Exit evidence:** Demonstrated cross-model meaning preservation, uncertainty behavior, independently held-out metrics, and repeatable release artifacts. [AleiFlow](README.md) stays a separate experiment.
+
+## Immediate tracking references
+
+- [Issue #2 — 101 example human review](https://github.com/egecagintepe/alei-language/issues/2).
+- [Issue #3 — semantic role/type evidence](https://github.com/egecagintepe/alei-language/issues/3).
+- [Issue #4 — independent AI speaking/translation evaluations](https://github.com/egecagintepe/alei-language/issues/4).
+- [Issue #5 — human speaker trials](https://github.com/egecagintepe/alei-language/issues/5).
+- [Issue #11 — Alei greeting stress](https://github.com/egecagintepe/alei-language/issues/11).
+- [Official and historical decision records](governance/decisions/README.md), including open historical `Mivavar/Miravar` status.
+
+**Release distinction:** “Merged into main” means **software shipped**. “Owner adopted” means **the language changed**. These cannot be conflated.
