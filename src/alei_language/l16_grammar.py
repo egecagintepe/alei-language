@@ -43,7 +43,6 @@ FRAMES = {
     "davelen":("Agent","Patient"), "avaren":("Agent","Patient"),
     "mehaven":("Holder","Possessed"), "rümalen":("Agent","Patient"),
     "palen":("Agent","Food"), "tumen":("Agent","Drink"),
-    "tamen":("Agent","Patient"), # filtered below if unattested
     "tamaren":("Agent",None), "javen":("Agent","Product"),
     "belemen":("Agent","Patient"), "nivaren":("Experiencer","Content"),
     "havaren":("Agent","Content"), "püsenen":("Agent","Content"),
@@ -63,9 +62,9 @@ FRAMES = {
     "oramen":("Experiencer",None), "hokaren":("Experiencer",None),
     "soramen":("Experiencer",None), "haren":("Agent",None),
     "lavien":("Experiencer",None), "menalen":("Agent",None),
-    "tevaren":("Agent",None), "faren":("Theme",None), "ü malen".replace(" ",""):("Theme",None),
+    "tevaren":("Agent",None), "faren":("Theme",None), "ümalen":("Theme",None),
     "yümalen":("Theme",None), "firenen":("Agent",None),
-    "jö duren".replace(" ",""):("Agent","Data"), "tajeren":("Agent","Patient"),
+    "jöduren":("Agent","Data"), "tajeren":("Agent","Patient"),
     "beymoren":("Agent","Commitment"), "peyramen":("Agent","Boundary"),
 }
 # The inventory, not the spelling of an invented frame, is authoritative.
@@ -184,7 +183,7 @@ def gaps(tree):
 def wh(tree):
     if isinstance(tree,list): return any(wh(x) for x in tree)
     if not isinstance(tree,dict): return False
-    if tree.get("head") in WH_HEADS or tree.get("which") or tree.get("interrogative"):
+    if tree.get("kind")=="location_question" or tree.get("head") in WH_HEADS or tree.get("which") or tree.get("interrogative"):
         return True
     return any(wh(v) for v in tree.values())
 
@@ -319,7 +318,7 @@ def expr(tokens,depth=0,allow_missing=False,gap=False):
     bounded(depth)
     if not tokens: raise ValueError("Empty expression.")
     if len(tokens)==1 and isinstance(tokens[0],list):
-        return {"kind":"group","child":expr(tokens[0],depth+1,allow_missing,gap)}
+        return expr(tokens[0],depth+1,allow_missing,gap)
     if tokens[0]=="şe":
         tail=tokens[1:]
         if len(tail)==2 and all(isinstance(x,list) for x in tail):
