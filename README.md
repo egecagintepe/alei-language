@@ -181,6 +181,11 @@ We welcome contributions from linguists, conlangers, writers, educators, and sof
 ### Evidence-first language tooling
 
 ```bash
+# Generate five reproducible exercises, without giving away answers
+python -m alei_language.cli practice --count 5 --seed 42
+# View the same exercise set with the source glosses visible
+python -m alei_language.cli practice --count 5 --seed 42 --reveal
+
 # Inspect pinned sources and assistant-authored review notes for example 19
 python -m alei_language.cli audit-examples --number 19
 
