@@ -5,7 +5,7 @@ import sys
 import unittest
 from itertools import product
 
-from alei_language.lexicon import lookup
+from alei_language.lexicon import ROOT, lookup
 from alei_language.l9_lexicon import candidate_report, inspect_candidate, distance
 from alei_language.l9_profile import encode_message, decode_message, profile_report, SUBJECTS, TENSES
 
@@ -95,6 +95,20 @@ class L9MessageTests(unittest.TestCase):
                     {"kind": "door_state", "state": "broken", "tense": "past"}):
             with self.subTest(msg=msg), self.assertRaises(ValueError):
                 encode_message(msg)
+
+    def test_scenario_corpus_matches_profile_and_retains_unresolved_intentions(self):
+        path = ROOT / "linguistics/corpus/l9-expressive-scenarios.jsonl"
+        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        self.assertEqual(len(rows), 24)
+        self.assertEqual(len({r["id"] for r in rows}), 24)
+        self.assertEqual({r["audience"] for r in rows}, {"human", "agent"})
+        self.assertTrue(all(r["partition"] == "open_development" and not r["independent_review"] and not r["owner_adopted"] for r in rows))
+        for row in rows:
+            if row["status"] == "profile":
+                self.assertEqual(decode_message(row["alei"]), row["message"])
+            if row["status"] == "unresolved":
+                self.assertIsNone(row["alei"])
+                self.assertIsNone(row["message"])
 
     def test_cli_reports_unresolved_context(self):
         result = subprocess.run([sys.executable, "-m", "alei_language.cli", "l9-message",
