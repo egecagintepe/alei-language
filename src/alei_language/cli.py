@@ -20,6 +20,7 @@ def main():
     sub.add_parser('validate')
     l10=sub.add_parser('l10-message',help='Experimental compositional clauses and scope')
     l10.add_argument('text')
+    l10.add_argument('--bindings',help='JSON map of external role labels, not inferred identities')
     l10.add_argument('--direction',choices=('encode','decode'),default='decode')
     sub.add_parser('l10-bench',help='Open development syntax roundtrip checks, not independent evaluation')
     academy=sub.add_parser('academy',help='Source-backed beginner lessons')
@@ -58,7 +59,9 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
-        elif args.command=='l10-message': result=report_l10(encode_l10(json.loads(args.text))) if args.direction=='encode' else report_l10(args.text)
+        elif args.command=='l10-message':
+            text=encode_l10(json.loads(args.text)) if args.direction=='encode' else args.text
+            result=report_l10(text,bindings=json.loads(args.bindings) if args.bindings is not None else None)
         elif args.command=='l10-bench': result=development_report()
         elif args.command=='academy':
             if args.answer is not None or args.number is not None:
