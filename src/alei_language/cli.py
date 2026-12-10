@@ -15,7 +15,7 @@ from .l10_grammar import encode_message as encode_l10, report as report_l10
 from .l10_bench import development_report
 from .academy import curriculum, lesson, check_answer
 from .bench import packet as bench_packet, score_file as bench_score_file
-from .transmission import encoder_packet, decoder_packet
+from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
 
 def main():
@@ -27,6 +27,7 @@ def main():
     decoder.add_argument('encoder_file')
     bench=sub.add_parser('bench-score',help='Score a JSON response list against public development references')
     bench.add_argument('response_file')
+    bench.add_argument('--transmission',action='store_true',help='Score the 17-case transmission cohort only')
     l10=sub.add_parser('l10-message',help='Experimental compositional clauses and scope')
     l10.add_argument('text')
     l10.add_argument('--bindings',help='JSON map of external role labels, not inferred identities')
@@ -71,7 +72,7 @@ def main():
         elif args.command=='bench-packet': result=bench_packet()
         elif args.command=='bench-encoder': result=encoder_packet()
         elif args.command=='bench-decoder': result=decoder_packet(json.loads(Path(args.encoder_file).read_text(encoding='utf-8')))
-        elif args.command=='bench-score': result=bench_score_file(args.response_file)
+        elif args.command=='bench-score': result=bench_score_file(args.response_file,case_ids=TRANSMISSION_IDS if args.transmission else None)
         elif args.command=='l10-message':
             text=encode_l10(json.loads(args.text)) if args.direction=='encode' else args.text
             result=report_l10(text,bindings=json.loads(args.bindings) if args.bindings is not None else None)
