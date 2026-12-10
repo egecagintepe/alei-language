@@ -16,7 +16,9 @@ Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXIC
 
 **L9 progress:** [expressive expansion research packet](linguistics/grammar/L9_EXPRESSIVE_EXPANSION.md), [14-root candidate registry](linguistics/lexicon/l9-candidates.jsonl), and [24 human/agent scenarios](linguistics/corpus/l9-expressive-scenarios.jsonl). All five previously unresolved L8 scenario intentions now have explicit experimental prototypes. The isolated `l9-message` codec covers eight bounded construction families and reports unresolved context; `l9-lexicon` audits selected candidate forms without changing canonical lookup. No language-standard changes have been ratified. Independent reviews, naturalness and generalized grammar remain pending.
 
-Next batch: compare lexical alternatives and conduct grammar minimal-pair reviews; extend the corpus to new time, reference, focus, quotation and spatial intentions; measure meaning preservation with independent evaluators before claiming human or agent efficiency.
+**L10 progress:** [compositional grammar and Academy](linguistics/grammar/L10_COMPOSITIONAL_ACADEMY.md). The experimental L10 profile combines grammatical slots, two-clause links, conditional scope and optional external reference labels. The open development benchmark enumerates 52,704 single-clause combinations; the Academy offers eight source-backed lessons. These are software consistency checks and learning aids, not independent linguistic validation.
+
+Next: extend productive noun phrases and complements, refine semantic selection and discourse reference, review candidate roots, and design independent evaluation for naturalness and meaning preservation.
 
 ## Verified baseline
 
