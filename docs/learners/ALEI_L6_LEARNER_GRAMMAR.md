@@ -4,6 +4,16 @@
 **Sürüm:** L6.1-Corrected (Alei v1.1.0 Uyumlu)  
 **Tarih:** Kasım 2026  
 **Hedef Kitle:** İnsan yazarlar, öğrenciler, edebiyatçılar ve dilbilimciler  
+> [!WARNING]
+> **DENEYSEL L6 ÖĞRENİCİ TASLAĞI — RESMÎ DİL STANDARDI DEĞİLDİR.**
+> Alei v1.0 ve sahibi tarafından onaylanan v1.1.0 kayıtları ayrı ve bağlayıcıdır.
+> Bu kılavuzdaki `-il-` edilgenlik, `vo` orta çatı, `şe-el` ödün koşulu,
+> `sam` evrensel nicelik ve üretken `ke` ilgi tümcesi çözümlemeleri
+> henüz sahibince benimsenmemiş **L6 önerileridir**. Buradaki otomatik
+> parser testleri, dilbilimsel doğrulama veya konuşur onayı yerine geçmez.
+> Önce [resmî standardı](../../standard/README.md) ve
+> [karar kayıtlarını](../../governance/decisions/README.md) okuyun.
+>
 **Temel İlke:** Alei; mekanik kod formülleri için değil, insan zihninin duygularını, soyut düşüncelerini, karşılıklı ilişkilerini ve edebi tahayyüllerini ifade etmek üzere tasarlanmış, üretken, berrak ve öğrenilebilir bir insan dilidir.
 
 ---
@@ -189,7 +199,7 @@ Alei'de `ke` üç farklı yapıda kullanılır:
 
 ## 8. Edebi Anlatı: "Köprü ve Ay" (Vel-kür ya Nüra)
 
-Tümüyle doğrulanmış kanonik kökler ve L6.1 kurallarıyla yazılmış edebi parça:
+**Deneysel edebî taslak:** Bu parça L6 önerilerini kullanır; sözcüklerin bağlamsal anlamları, tüm yapıların dilbilimsel geçerliliği ve çevirilerin doğal karşılıkları bağımsız olarak doğrulanmış değildir. Bir standart örneği veya kör kıyaslama sonucu olarak kullanılmamalıdır:
 
 ### Orijinal Metin (Alei)
 1. *Mora lo, siril dumi ya nüra selini du liren nave lo.*  
