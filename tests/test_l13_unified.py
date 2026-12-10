@@ -78,6 +78,21 @@ class UnifiedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect([{**a,"bindings":{"clause.Unknown":"task-42"}}])
 
+    def test_coverage_and_corpus(self):
+        from alei_language.l13_data import coverage, dataset
+        c=coverage()
+        self.assertEqual(c["count"],26)
+        self.assertEqual(c["statuses"],{"reuse":10,"candidate":6,"description":4,"unresolved":6})
+        self.assertFalse(c["owner_adopted"])
+        d=dataset()
+        self.assertEqual(d["count"],140)
+        self.assertEqual(d["new_compositions"],17)
+        self.assertLess(d["distinct_normalized_surfaces"],d["count"])
+        self.assertTrue(d["repeated_surface_groups"])
+        self.assertTrue(all(not r["blind_evaluation_eligible"] for r in d["records"]))
+        self.assertEqual(d["jsonl_sha256"],dataset()["jsonl_sha256"])
+        self.assertFalse(d["training_ready"])
+
     def test_cli(self):
         for args in (["l13-message","mei sai ri tüvanan da sileven."],
                      ["l13-math","ena + davi"]):
