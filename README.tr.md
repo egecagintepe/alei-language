@@ -14,21 +14,24 @@ Dil, kolay öğrenilebilir 270 köklü üretken bir gramer omurgasını; kavraml
 
 [English README](README.md) · [Başlangıç Rehberi](docs/start-here.md) · [Gramer Kılavuzu](docs/grammar.md) · [Standart Belgesi](standard/README.md) · [Etkileşimli Dokümantasyon Önizlemesi](docs/site/index.html)
 
-### Güncel araştırma — Operation Civilization (L16)
+### Güncel araştırma — Operation Living Language (L18)
 
-[Deneysel L16 profili](linguistics/grammar/L16_CIVILIZATION.md), 519 farklı isimsel gövdeyi, 74 sıfat biçimini, seçili fiil çerçevelerini, üretken isim öbeklerini, ilgi cümlelerini, dolaylı anlatımı ve açık-anlam tariflerini birleştirir. 122 deneysel kök önerisi ve 377 açık geliştirme kaydı içerir. Resmî çalışma dili v1.1.0 olarak korunmaktadır; [v1.2 hazırlığı](governance/proposals/L16_V1_2_RELEASE_PLAN.md) bir onay veya yayımlama kararı değildir. Bağımsız dil değerlendirmesi henüz yapılmamıştır.
+[Deneysel L18 profili](linguistics/grammar/L18_LIVING_LANGUAGE.md) 120 gündelik kök adayıyla birleşik envanteri 512 köke (270 resmî çalışma kökü ve 242 deneysel aday) çıkarır. Alei–Türkçe–İngilizce 884 sözlük satırı, 36 ders ve 1.047 açık geliştirme kaydı içerir. 634 yeni kaydın 274'ü AI tarafından yazılmış bağlam/metin satırı, 360'ı kontrollü alıştırmadır. [Çevrimdışı okuyucu](docs/site/living.html) ve [öğrenci rehberi](docs/learners/L18_LIVING_LANGUAGE_GUIDE.md) kullanılabilir. Repoyu yerel kopyaya alıp `docs/site/living.html` dosyasını açabilirsiniz; sunucu gerekmez.
+
+[L17 v1.2 standart taslağı](governance/proposals/L17_V1_2_STANDARD_DRAFT.md) onaylanmamıştır; resmî çalışma dili v1.1.0 olarak korunmaktadır. Bağımsız insan ve model doğrulaması henüz yapılmamıştır.
 
 ```bash
-python -m alei_language.cli l16-inventory
-python -m alei_language.cli l16-message 'Mei da sileven tüvanan rö [ Sai da yelaren ñin ].'
-python -m alei_language.cli l16-review
+python -m alei_language.cli l18-dictionary anne --language tr
+python -m alei_language.cli l18-message 'Mei da liren mei ri mayenan.'
+python -m alei_language.cli l18-academy
+python -m alei_language.cli l18-lesson text-story --reveal
 ```
 
 ---
 
 ## 1. Kısa Diyalog ve Telaffuz
 
-Onaylı Alei v1.1.0 kurallarıyla tipik bir gündelik diyalog:
+Alei v1.1.0 biçimlerini kullanan kaynak temelli bir gündelik diyalog (bağımsız konuşur doğrulaması yapılmadı):
 
 ```text
 A: Alei! Sai süli le?
