@@ -43,6 +43,8 @@ def _decode_identifier(value):
 def _number(value, integer=False, probability=False):
     words = encode_number(value)
     exact = decode_number(words)
+    if exact != value:
+        raise ValueError("Use a normalized decimal string with a dot separator.")
     if integer and "." in exact:
         raise ValueError("Execution count must be an unsigned integer.")
     if probability and not Decimal("0") <= Decimal(exact) <= Decimal("1"):
