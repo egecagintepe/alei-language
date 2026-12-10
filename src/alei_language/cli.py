@@ -24,6 +24,9 @@ from .l13_data import coverage as l13_coverage, dataset as l13_dataset
 from .l14_lexicon import audit as l14_audit
 from .l14_quantity import quantity as l14_quantity, spoken_math as l14_spoken_math
 from .l14_expression import report as l14_expression
+from .l15_language import report as l15_language
+from .l15_science import report as l15_science
+from .l15_lexicon import audit as l15_lexicon
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
@@ -31,6 +34,12 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    l15=sub.add_parser('l15-message',help='Integrated experimental propositions and pragmatic expressions')
+    l15.add_argument('text')
+    sci15=sub.add_parser('l15-science',help='Exact scientific quantities with explicit unit symbols')
+    sci15.add_argument('text')
+    sci15.add_argument('--to',dest='target')
+    sub.add_parser('l15-lexicon',help='Modern candidate and written confusability review')
     e14=sub.add_parser('l14-expression',help='Experimental human states and modern predicates')
     e14.add_argument('text')
     sub.add_parser('l14-lexicon',help='Audit modern vocabulary and previous proposals')
@@ -100,6 +109,9 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l15-message': result=l15_language(args.text)
+        elif args.command=='l15-science': result=l15_science(args.text,args.target)
+        elif args.command=='l15-lexicon': result=l15_lexicon()
         elif args.command=='l14-expression': result=l14_expression(args.text)
         elif args.command=='l14-lexicon': result=l14_audit()
         elif args.command=='l14-quantity': result=l14_quantity(args.text)

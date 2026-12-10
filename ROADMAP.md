@@ -26,7 +26,9 @@ Current research work: [L8 lexical proposal triage](linguistics/lexicon/L8_LEXIC
 
 **L14 progress:** [modern language maturation](linguistics/grammar/L14_MODERN_LANGUAGE.md) reviews all 26 L9/L12 root candidates, proposes twenty further modern concepts (46 candidates total), introduces bounded experimental quantity, spoken arithmetic and human-state/modern-predicate profiles, and adds 18 open-development expressions. These profiles remain opt-in and separate from the L13 core. No linguistic ratification or independent evaluation is claimed.
 
-Next: independent review of candidate sound/meaning distinctions; merge compatible profiles after scope/conflict analysis; define explicit scientific unit speech, productive reference and quantification; run cross-model and human studies.
+**L15 progress:** [Renaissance](linguistics/grammar/L15_RENAISSANCE.md) adds twelve roots (58 total), weighted written-form review, bounded integration of L13 propositions with L14 expressions and quantified object scope, social imperatives, written information-source annotations, exact scientific unit conversions and 22 open-development examples. No normative adoption or independent evaluation.
+
+Next: prepare owner decision packet, independently review sound/meaning, integrate further grammar and discourse, define spoken units, and conduct cross-model and human studies.
 
 ## Verified baseline
 
@@ -37,7 +39,7 @@ Next: independent review of candidate sound/meaning distinctions; merge compatib
 | Concept inventory | 100 prioritized concepts: 61 officially represented, 21 proposed compounds, 10 proposed roots, **8 unresolved gaps** | Review proposals, collisions, intended meanings and usage before adoption |
 | Grammar gap register | 18 candidate gaps: **4 critical**, 9 high, 5 medium | Triage each against the actual standard; the register includes outdated or conflicting proposals |
 | Working code | Bounded standard parser, experimental opt-in L6 parser, read-only 101-example audit, reproducible open-development dataset export, learner practice, word-level phonology profile | Better diagnostics, evidence provenance, human validation, independent evaluation |
-| Automation | 208 deterministic tests passed in last verified L13 `main` CI | CI is software evidence, not proof of spoken Alei |
+| Automation | 218 deterministic tests passed in last verified L14 `main` CI | CI is software evidence, not proof of spoken Alei |
 | Specialist model | Research architecture for a future small (e.g. 4B) model | No trained Alei-specialist model, no justified training dataset or published model benchmark |
 
 Evidence: [v1.1 owner decisions](governance/decisions/README.md), [concept inventory](linguistics/lexicon/concept-priority.jsonl), [grammar gaps](linguistics/grammar/grammar-gap-register.jsonl), [L7 engineering plan](docs/ALEI_LANGUAGE_ENGINEERING_L7.md), [research roadmap](research/roadmap.md), [101-example source](data/example-sentences.jsonl). Counts here refer to records in those files, not to independently validated human vocabulary coverage.
