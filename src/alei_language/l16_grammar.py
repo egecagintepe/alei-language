@@ -18,6 +18,7 @@ from .l14_expression import FRAMES as MODERN, HEADS as MODERN_HEADS
 from .l14_quantity import QUANTIFIERS
 from .l15_language import SOURCES, SOCIAL
 from .l16_lexicon import catalog, inventories
+from .transparent_semantics import parse as parse_description
 
 PROFILE = "alei-l16-civilization-dev-1"
 MAX_DEPTH = 6
@@ -115,6 +116,26 @@ def head_forms():
     return maps
 
 
+def description_heads(surface,case):
+    """A transparent description is never promoted to a known identity."""
+    if "-" not in surface:
+        return []
+    stems=[surface] if case=="plain" else [
+        s for s in (surface[:-1],surface[:-2]) if s and object_form(s)==surface
+    ]
+    results=[]
+    for stem in stems:
+        variants=[(stem,False)]
+        if stem.endswith("na"): variants.append((stem[:-2],True))
+        for head,many in variants:
+            try:
+                semantic=parse_description(head)
+            except ValueError:
+                continue
+            results.append((head,many,semantic))
+    return results
+
+
 def np(tokens,case="plain",depth=0,gap=False):
     bounded(depth)
     if not tokens: raise ValueError("Empty noun phrase.")
@@ -137,10 +158,11 @@ def np(tokens,case="plain",depth=0,gap=False):
         owner=np(tokens[:i],"plain",depth+1,gap=False)
         tokens=tokens[i+1:]
     if not tokens: raise ValueError("Missing noun head.")
-    candidates=head_forms()[case].get(tokens[-1],[])
+    candidates=[(h,m,None) for h,m in head_forms()[case].get(tokens[-1],[])]
+    candidates+=description_heads(tokens[-1],case)
     if len(candidates)!=1:
         raise ValueError("Unknown or ambiguous nominal surface.")
-    head,many=candidates[0]
+    head,many,description=candidates[0]
     prefix=tokens[:-1]
     quantity=None
     selector=False
@@ -168,7 +190,7 @@ def np(tokens,case="plain",depth=0,gap=False):
         raise ValueError("Modified pronoun/interrogative unsupported.")
     return {"kind":"np","head":head,"case":case,"plural":many,
             "possessor":owner,"qualities":prefix,"quantity":quantity,"which":selector,
-            "relative":relative}
+            "relative":relative, "description":description}
 
 
 def gaps(tree):
@@ -318,7 +340,7 @@ def expr(tokens,depth=0,allow_missing=False,gap=False):
     bounded(depth)
     if not tokens: raise ValueError("Empty expression.")
     if len(tokens)==1 and isinstance(tokens[0],list):
-        return expr(tokens[0],depth+1,allow_missing,gap)
+        return expr(tokens[0],depth,allow_missing,gap)
     if tokens[0]=="şe":
         tail=tokens[1:]
         if len(tail)==2 and all(isinstance(x,list) for x in tail):
