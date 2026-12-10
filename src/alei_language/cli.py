@@ -14,6 +14,8 @@ from .l9_profile import encode_message, profile_report
 from .l10_grammar import encode_message as encode_l10, report as report_l10
 from .l10_bench import development_report
 from .academy import curriculum, lesson, check_answer
+from .l12_lexicon import audit as l12_audit
+from .l12_grammar import encode as l12_encode, report as l12_report
 from .bench import packet as bench_packet, score_file as bench_score_file
 from .transmission import encoder_packet, decoder_packet, TRANSMISSION_IDS
 from pathlib import Path
@@ -21,6 +23,10 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(prog='alei'); sub=p.add_subparsers(dest='command',required=True)
     sub.add_parser('validate')
+    sub.add_parser('l12-lexicon',help='Audit experimental scientific and daily vocabulary')
+    deep=sub.add_parser('l12-message',help='Experimental noun phrases, adjuncts and nested complements')
+    deep.add_argument('text')
+    deep.add_argument('--direction',choices=('encode','decode'),default='decode')
     sub.add_parser('bench-packet',help='Export open development questions without reference answers')
     sub.add_parser('bench-encoder',help='Export source intentions for a separate encoder session')
     decoder=sub.add_parser('bench-decoder',help='Export only encoder Alei text for a separate decoder session')
@@ -69,6 +75,8 @@ def main():
     args=p.parse_args()
     try:
         if args.command=='validate': result=validate()
+        elif args.command=='l12-lexicon': result=l12_audit()
+        elif args.command=='l12-message': result=l12_report(l12_encode(json.loads(args.text))) if args.direction=='encode' else l12_report(args.text)
         elif args.command=='bench-packet': result=bench_packet()
         elif args.command=='bench-encoder': result=encoder_packet()
         elif args.command=='bench-decoder': result=decoder_packet(json.loads(Path(args.encoder_file).read_text(encoding='utf-8')))
