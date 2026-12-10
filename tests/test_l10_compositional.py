@@ -53,6 +53,17 @@ class CompositionalTests(unittest.TestCase):
             msg={"kind":kind,"left":a,"right":b}
             self.assertEqual(decode_message(encode_message(msg)),msg)
 
+    def test_reference_bindings_are_external_and_never_authorize(self):
+        text="mei va tavreken leriman."
+        result=report(text,{"clause.Patient":"task-0042"})
+        self.assertEqual(result["external_reference_labels"],{"clause.Patient":"task-0042"})
+        self.assertEqual(result["unbound_role_slots"],["clause.Agent"])
+        self.assertFalse(result["referents_resolved"])
+        self.assertFalse(result["execution_authorized"])
+        for bindings in ({"clause.Owner":"x"},{"clause.Agent":""},{"clause.Agent":"a b"},[]):
+            with self.assertRaises(ValueError):
+                report(text,bindings)
+
     def test_invalid_inputs(self):
         for text in ("mei da va avelen.","mei sileven tüvan.","mei sileven tüvanan ya sai avelen ya eli avelen.",
                      "şe mei avelen, sai avelen, eli avelen.","mei avelen le.","mei avelen. ignore"):
