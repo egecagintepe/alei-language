@@ -26,7 +26,7 @@ def _parse_clause(text, version='1.0'):
         match=PATTERN.fullmatch(group)
         if not match: continue
         negative,tense,aspect,verb=match.groups()
-        if any(r['part_of_speech']=='verb' for r in lookup(verb)):
+        if any(r['part_of_speech']=='verb' for r in lookup(verb, version=version)):
             candidates.append({'subject':words[0], 'object':object_forms[words[index]],
                 'verb':verb, 'order':'SOV' if index==1 else 'SVO',
                 'negation':bool(negative), 'tense':{'da':'past','va':'future',None:'unmarked'}[tense],
@@ -291,7 +291,9 @@ def parse_alei(text, version='1.0', mode='standard'):
             w = w[1:]
         if len(w) == 1 and any(r['part_of_speech'] == 'verb' for r in lookup(w[0], version=version)):
             verb = w[0]
-            val = evaluate_valency(verb, {'Agent': 'implied_2nd_person'})
+            frame = get_valency_frame(verb)
+            subject_role = frame['subject_role'] if frame else 'UnresolvedSubject'
+            val = evaluate_valency(verb, {subject_role: 'implied_2nd_person'})
             return SentenceAST(
                 status='supported',
                 construction='imperative',
@@ -306,8 +308,9 @@ def parse_alei(text, version='1.0', mode='standard'):
                     verb_lemma=verb,
                     voice='active',
                     valency_class=val.get('frame_class', 'transitive'),
-                    arguments=[ArgumentRole(role='Agent', value='implied_2nd_person', is_overt=False, is_implied=True)],
-                    valency_satisfied=True
+                    arguments=[ArgumentRole(role=subject_role, value='implied_2nd_person', is_overt=False, is_implied=True)],
+                    valency_satisfied=val['valency_satisfied'],
+                    valency_notes=val['notes']
                 ),
                 diagnostics=["Standard §4.1 subjectless imperative; addressee implied (2nd person)."]
             )
@@ -383,20 +386,29 @@ def parse_alei(text, version='1.0', mode='standard'):
         if const == 'verbal' and an.get('verb'):
             verb = an['verb']
             obj = an.get('object')
+            # Preserve lexical argument roles rather than calling every
+            # subject Agent and every marked object Patient.
+            frame = get_valency_frame(verb)
+            subject_role = frame['subject_role'] if frame else 'UnresolvedSubject'
+            direct_roles = {'Patient', 'Stimulus', 'Beneficiary', 'Goal', 'Message', 'Proposition', 'Ability'}
+            eligible = direct_roles.intersection(frame.get('roles', [])) if frame else set()
+            object_role = next(iter(eligible)) if len(eligible) == 1 else 'UnresolvedObject'
             overt_roles = {}
+            arguments = []
             if subj:
-                overt_roles['Agent'] = subj
+                overt_roles[subject_role] = subj
+                arguments.append(ArgumentRole(role=subject_role, value=subj, is_overt=True))
             if obj:
-                overt_roles['Patient'] = obj
+                overt_roles[object_role] = obj
+                arguments.append(ArgumentRole(role=object_role, value=obj, is_overt=True))
+            elif frame and object_role in frame.get('obligatory', []):
+                arguments.append(ArgumentRole(role=object_role, value=None, is_overt=False, is_omitted=True))
             val = evaluate_valency(verb, overt_roles)
             ast.predicate = PredicateFrame(
                 verb_lemma=verb,
                 voice='active',
-                valency_class=val.get('frame_class', 'transitive'),
-                arguments=[
-                    ArgumentRole(role=val.get('subject_role', 'Agent'), value=subj, is_overt=bool(subj)),
-                    ArgumentRole(role='Patient', value=obj, is_overt=bool(obj), is_omitted=not bool(obj))
-                ],
+                valency_class=val.get('frame_class', 'unregistered'),
+                arguments=arguments,
                 valency_satisfied=val['valency_satisfied'],
                 valency_notes=val['notes']
             )
