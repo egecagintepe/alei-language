@@ -20,7 +20,7 @@ class TestL6StructuralGuards(unittest.TestCase):
     def test_unknown_conditional_antecedent_is_not_accepted(self):
         ast = self.parse("Şe Xyza da avelen, Mei va miraven sain.")
         self.assertEqual(ast.status, "unknown_lexeme")
-        self.assertTrue(any("antecedent" in d.lower() for d in ast.diagnostics))
+        self.assertTrue(any("Xyza" in d for d in ast.diagnostics))
 
     def test_incomplete_conditional_antecedent_is_not_accepted(self):
         ast = self.parse("Şe Sai da falen, Mei va miraven sain.")
@@ -66,6 +66,14 @@ class TestL6StructuralGuards(unittest.TestCase):
 
     def test_comparison_rejects_stray_nera(self):
         self.assertEqual(self.parse("Eli süli Mei nera.").status, "unsupported")
+
+    def test_attested_en_ending_nominal_is_not_a_verb(self):
+        # The v1.0 audit explicitly notes that Oren is an attested root
+        # ending in -en; surface spelling cannot by itself license a verb.
+        ast = self.parse("Oren süli.")
+        self.assertEqual(ast.status, "supported")
+        self.assertEqual(ast.construction, "nominal_predicate")
+        self.assertEqual(ast.subject, "Oren")
 
     def test_case_independent_canonical_coordination(self):
         ast = self.parse("Mei da lümalen lüran YA Sai da falen elin.")
