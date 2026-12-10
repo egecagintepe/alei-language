@@ -747,6 +747,8 @@ def _resolve_arguments_and_valency(tokens: List[str], ast: SentenceAST, version:
                     obj_role = 'Stimulus'
                 elif 'Beneficiary' in frame.get('roles', []):
                     obj_role = 'Beneficiary'
+                elif 'Goal' in frame.get('roles', []):
+                    obj_role = 'Goal'
                 elif 'Proposition' in frame.get('roles', []):
                     obj_role = 'Proposition'
 
