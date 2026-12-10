@@ -11,6 +11,7 @@
 | Pinned 101 attested v1.0 source examples | `data/example-sentences.jsonl` | Source-derived | Independent grammar / translation certification |
 | Conservative standard parser | `python -m alei_language.cli parse-ast "Mei da miraven sain." --version 1.1.0` | Available | Complete coverage of natural language |
 | Open L6 grammar research | `python -m alei_language.cli parse-ast "..." --version 1.1.0 --mode l6` | **Experimental, not owner-approved** | That novel voice, relative, scope or conditional rules are canon |
+| Seeded human learning practice | `python -m alei_language.cli practice --count 5 --seed 42` | Available, source-only | Human fluency or test certification |
 | Read-only 101-source audit | `python -m alei_language.cli audit-examples --number 19` | Available | Independent human review |
 | Provenance-labeled dataset export | `python scripts/export_alei_dataset.py --output /tmp/alei-examples.jsonl` | Available | Blind evaluation or a model-ready large corpus |
 | Agent Skills | `.agents/skills/` | Existing procedural instructions | Fine-tuned weights or autonomous learning |
