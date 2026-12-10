@@ -56,3 +56,23 @@ def construct(spec):
     if actual!=spec:raise ValueError("Clause round trip did not preserve contract.")
     return {"alei":text,"contract":actual,"roundtrip_verified":True,"free_form_translation":False,
             "truth_verified":False,"execution_authorized":False,"owner_adopted":False}
+
+def scope_cost(rows=None,tokenizers=None):
+    """Same full AST, two notations; no change to the human language."""
+    from .surface_cost import text_cost
+    rows=cases() if rows is None else rows
+    totals={"written":Counter(),"audible_marker_text":Counter()}; ids=[]
+    for row in rows:
+        if row["mode"]!="message":continue
+        parsed=message(row["alei"]);written=parsed["normalized_alei"];spoken=parsed["spoken_scope"]
+        if not spoken or written==spoken or "[" not in written:continue
+        if message(spoken)["tree"]!=parsed["tree"] or message(written)["tree"]!=parsed["tree"]:
+            raise ValueError("Scope notation did not preserve full syntax tree.")
+        ids.append(row["id"])
+        for name,s in (("written",written),("audible_marker_text",spoken)):
+            counts=text_cost(s)
+            for label,fn in (tokenizers or {}).items():counts[label+"_tokens"]=len(fn(s))
+            totals[name].update(counts)
+    return {"method":"paired_notation_same_ast","count":len(ids),"case_ids":ids,
+            "totals":{k:dict(v) for k,v in totals.items()},"full_ast_roundtrip_verified":True,
+            "speech_duration_measured":False,"independent_semantic_validation":False}
