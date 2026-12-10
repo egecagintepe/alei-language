@@ -87,6 +87,20 @@ class L12Tests(unittest.TestCase):
             with self.subTest(text=text),self.assertRaises(ValueError):
                 decode(text)
 
+    def test_literary_and_scientific_corpus_and_dataset(self):
+        from alei_language.l12_data import texts, dataset_report
+        rows=texts()
+        self.assertEqual(len(rows),22)
+        self.assertEqual({r["domain"] for r in rows},{"literature","science","agent"})
+        self.assertTrue(all(decode(r["alei"]) for r in rows))
+        result=dataset_report()
+        self.assertEqual(result["count"],123)
+        self.assertEqual(result["historical_source_count"],101)
+        self.assertEqual(result["ai_composition_count"],22)
+        self.assertFalse(result["training_ready"])
+        self.assertTrue(all(not r["blind_evaluation_eligible"] for r in result["records"]))
+        self.assertEqual(result["jsonl_sha256"],dataset_report()["jsonl_sha256"])
+
     def test_cli(self):
         p=subprocess.run([sys.executable,"-m","alei_language.cli","l12-message","Mei va avelen lem ta."],capture_output=True,text=True)
         self.assertEqual(p.returncode,0,p.stderr)
