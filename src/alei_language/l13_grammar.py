@@ -80,7 +80,8 @@ def decode_clause(text,depth=0):
     except ValueError:
         pass
     words=text.split()
-    start=1 if words[0] in base.SUBJECTS else 0
+    # A subordinate SOV clause can start with a possessor, not a subject.
+    start=1 if words[0] in base.SUBJECTS and not (depth>0 and len(words)>1 and words[1]=='ri') else 0
     # Move a possible focused object behind the finite verb, before the adjunct.
     # The base leaf parser still checks all lexical and structural restrictions.
     for end in range(start+1,min(start+5,len(words)-1)+1):
